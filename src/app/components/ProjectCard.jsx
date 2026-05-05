@@ -1,5 +1,6 @@
+"use client";
 import React from "react";
-import { CodeBracketIcon, EyeIcon } from "@heroicons/react/24/outline";
+import { CodeBracketIcon, EyeIcon, LockClosedIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
 
 const ProjectCard = ({
@@ -14,6 +15,20 @@ const ProjectCard = ({
   imgPosition,
 }) => {
   const hasLinks = Boolean(gitUrl || previewUrl);
+  const isPrivate = !hasLinks;
+
+  const handleRequestDemo = () => {
+    window.dispatchEvent(
+      new CustomEvent("requestPrivateDemo", {
+        detail: {
+          subject: `Private Demo Request — ${title}`,
+          message: `Hello,\n\nI would like to request a private demo for the following project:\n"${title}"\n\nPlease let me know the next steps.\n\nThank you.`,
+        },
+      })
+    );
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   const imgHeight = featured
     ? "h-60 md:h-80"
     : "h-48 md:h-60";
@@ -37,7 +52,7 @@ const ProjectCard = ({
           backgroundPosition: imgPosition ?? "center top",
         }}
       >
-        {/* Hover overlay with buttons */}
+        {/* Hover overlay — public links */}
         {hasLinks && (
           <div className="absolute inset-0 flex items-center justify-center gap-3 bg-[#060f1c]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-sm">
             {gitUrl && (
@@ -62,6 +77,27 @@ const ProjectCard = ({
                 Live Demo
               </Link>
             )}
+          </div>
+        )}
+
+        {/* Private badge — always visible */}
+        {isPrivate && (
+          <div className="absolute top-3 right-3 flex items-center gap-1.5 rounded-full border border-red-400/30 bg-[#0a192f]/80 backdrop-blur-sm px-3 py-1 text-xs font-mono text-red-300 pointer-events-none">
+            <LockClosedIcon className="h-3 w-3" />
+            Private
+          </div>
+        )}
+
+        {/* Hover overlay — private projects */}
+        {isPrivate && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#060f1c]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-sm">
+            <button
+              onClick={handleRequestDemo}
+              className="flex items-center gap-2 rounded-full border border-fuchsia-400/30 bg-fuchsia-400/10 px-4 py-2 text-sm font-medium text-fuchsia-200 transition hover:bg-fuchsia-400/20"
+            >
+              <EyeIcon className="h-4 w-4" />
+              Request Private View
+            </button>
           </div>
         )}
 

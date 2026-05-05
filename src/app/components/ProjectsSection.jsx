@@ -6,6 +6,18 @@ import { motion, useInView } from "framer-motion";
 const projectsData = [
   {
     id: 0,
+    title: "TMA Global Recruitment System",
+    description:
+      "A recruitment system for a non-consultancy, non-NGO organization that works with multiple sectors globally to provide solutions and services.",
+    image: "/images/projects/tmarecruitment.png",
+    gitUrl: null,
+    previewUrl: "https://recruitment.tmaglobal.org/",
+    isCurrent: true,
+    statusLabel: "Live",
+    featured: true,
+  },
+  {
+    id: 1,
     title: "SafariHunt",
     description:
       "A startup-focused initiative presented under the Ministry of Communication and Information Technology to support innovation, digital growth, and youth-led solutions.",
@@ -14,11 +26,10 @@ const projectsData = [
     gitUrl: null,
     previewUrl: null,
     isCurrent: true,
-    statusLabel: "Featured",
-    featured: true,
+    statusLabel: "In Development",
   },
   {
-    id: 1,
+    id: 2,
     title: "Tanzania Mineral Sector Management Information System",
     description:
       "Private government project. System details and screenshots are not publicly available due to security requirements.",
@@ -27,7 +38,7 @@ const projectsData = [
     previewUrl: null,
   },
   {
-    id: 2,
+    id: 3,
     title: "Ministry of Minerals Improved Website",
     description:
       "Official ministry website project for the Tanzania Ministry of Minerals, currently under construction for improved public information and service access.",
@@ -38,7 +49,7 @@ const projectsData = [
     statusLabel: "Under Construction",
   },
   {
-    id: 3,
+    id: 4,
     title: "DCEA Tanzania Authority Private Management System (MCIT)",
     description:
       "Private authority management platform developed under MCIT. Access is restricted and not available for public demo.",
@@ -47,7 +58,7 @@ const projectsData = [
     previewUrl: null,
   },
   {
-    id: 4,
+    id: 5,
     title: "Tanzania Mining Conference Website",
     description:
       "Private conference management system for the Tanzania Mining Conference. Public-facing details are intentionally limited.",

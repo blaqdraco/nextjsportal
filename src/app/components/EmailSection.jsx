@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import GithubIcon from "../../../public/github-icon.svg";
 import LinkedinIcon from "../../../public/linkedin-icon.svg";
 import Link from "next/link";
@@ -9,6 +9,18 @@ const EmailSection = () => {
   const [emailSubmitted, setEmailSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [loading, setLoading] = useState(false);
+  const [subjectValue, setSubjectValue] = useState("");
+  const [messageValue, setMessageValue] = useState("");
+
+  useEffect(() => {
+    const handler = (e) => {
+      setSubjectValue(e.detail.subject ?? "");
+      setMessageValue(e.detail.message ?? "");
+      setEmailSubmitted(false);
+    };
+    window.addEventListener("requestPrivateDemo", handler);
+    return () => window.removeEventListener("requestPrivateDemo", handler);
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -142,6 +154,8 @@ const EmailSection = () => {
                   id="subject"
                   required
                   placeholder=" "
+                  value={subjectValue}
+                  onChange={(e) => setSubjectValue(e.target.value)}
                   className="w-full rounded-lg border border-white/10 bg-[#060f1c] px-3 text-slate-100 text-sm outline-none transition focus:border-cyan-400/40 focus:ring-1 focus:ring-cyan-400/20"
                   style={{ paddingTop: "1.35rem", paddingBottom: "0.4rem" }}
                 />
@@ -156,6 +170,8 @@ const EmailSection = () => {
                   rows={5}
                   required
                   placeholder=" "
+                  value={messageValue}
+                  onChange={(e) => setMessageValue(e.target.value)}
                   className="w-full rounded-lg border border-white/10 bg-[#060f1c] px-3 py-4 text-slate-100 text-sm outline-none transition focus:border-cyan-400/40 focus:ring-1 focus:ring-cyan-400/20 resize-none"
                 />
                 <label htmlFor="message" className="!top-4 !transform-none">Message</label>
