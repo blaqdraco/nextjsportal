@@ -21,6 +21,11 @@ export const metadata = {
     template: '%s | Portfolio',
   },
   description: 'My Next.js portfolio.',
+  icons: {
+    icon: '/images/favicon.png',
+    shortcut: '/images/favicon.png',
+    apple: '/images/favicon.png',
+  },
   alternates: {
     canonical: '/',
   },
