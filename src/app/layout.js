@@ -1,6 +1,7 @@
 import './globals.css'
 import { Space_Grotesk, JetBrains_Mono } from 'next/font/google'
 import NetworkBackground from './components/NetworkBackground'
+import VisitorTracker from './components/VisitorTracker'
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
@@ -62,6 +63,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} font-sans relative isolate overflow-x-hidden bg-[#0a192f]`}>
         <NetworkBackground />
+        <VisitorTracker />
         {children}
       </body>
     </html>
