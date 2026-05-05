@@ -77,31 +77,24 @@ export default function Technologiesused() {
         <div className="pointer-events-none absolute inset-y-0 right-0 w-20 z-10"
           style={{ background: "linear-gradient(to left, #0a0f1e 0%, transparent 100%)" }} />
 
-        <div className="institutions-track flex gap-5 w-max py-3">
+        <div className="institutions-track flex gap-8 w-max py-4">
           {TRACK.map((inst, idx) => (
             <div
               key={idx}
               className="
-                flex-shrink-0 flex flex-col items-center justify-center gap-4
-                w-44 sm:w-52 h-56 sm:h-64
-                rounded-3xl p-6 text-center
-                border border-white/10
-                bg-white/[0.04] backdrop-blur-md
-                shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_4px_24px_rgba(0,0,0,0.3)]
+                flex-shrink-0 flex flex-col items-center justify-center gap-5
+                w-56 sm:w-64 text-center
                 transition-all duration-300
-                hover:border-cyan-400/30
-                hover:bg-white/[0.08]
-                hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_8px_32px_rgba(34,211,238,0.12)]
                 hover:-translate-y-1
               "
             >
-              <div className="relative h-24 w-24 flex items-center justify-center">
+              <div className="relative h-44 w-44 sm:h-52 sm:w-52 flex items-center justify-center">
                 <Image
                   src={inst.logo}
                   alt={inst.name.replace(/\n/g, " ")}
                   fill
                   className="object-contain drop-shadow-lg"
-                  sizes="96px"
+                  sizes="208px"
                 />
               </div>
               <div>

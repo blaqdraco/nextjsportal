@@ -61,10 +61,10 @@ const projectsData = [
     id: 5,
     title: "Tanzania Mining Conference Website",
     description:
-      "Private conference management system for the Tanzania Mining Conference. Public-facing details are intentionally limited.",
+      "Official conference website for the Tanzania Mining and Investment Conference, showcasing the mineral sector's investment opportunities and event information.",
     image: "/images/projects/4.jpg",
     gitUrl: null,
-    previewUrl: null,
+    previewUrl: "https://conference.madini.go.tz/",
   },
   {
     id: 6,
