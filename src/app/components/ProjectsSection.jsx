@@ -66,6 +66,17 @@ const projectsData = [
     gitUrl: null,
     previewUrl: null,
   },
+  {
+    id: 6,
+    title: "K Pharmacy",
+    description:
+      "A comprehensive pharmacy track record management system designed to streamline daily operations for pharmacies. Features include medicine inventory management, sales tracking with Cash and M-Pesa payment support, purchase order management, supplier records, detailed financial reports, and role-based access control. The system provides real-time dashboards with visual analytics to help pharmacists monitor stock levels, current sales, and revenue trends — enabling smarter, faster, and more accurate pharmacy management.",
+    image: "/images/projects/Screenshot 2026-05-05 161057.png",
+    gitUrl: null,
+    previewUrl: "https://kpharmacy.site/",
+    isCurrent: true,
+    statusLabel: "Live",
+  },
 ];
 
 const ProjectsSection = () => {
