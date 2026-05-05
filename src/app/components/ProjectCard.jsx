@@ -151,6 +151,19 @@ const ProjectCard = ({
           </div>
         )}
 
+        {/* Mobile-only private button (always visible on small screens) */}
+        {isPrivate && (
+          <div className="mt-3 md:hidden">
+            <button
+              onClick={handleRequestDemo}
+              className="flex items-center gap-1.5 rounded-full border border-fuchsia-400/30 bg-fuchsia-400/10 px-3 py-1.5 text-xs font-medium text-fuchsia-200"
+            >
+              <EyeIcon className="h-3.5 w-3.5" />
+              Request Private View
+            </button>
+          </div>
+        )}
+
       </div>
     </div>
   );
