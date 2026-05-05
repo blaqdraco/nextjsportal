@@ -8,7 +8,7 @@ const projectsData = [
     id: 0,
     title: "TMA Global Recruitment System",
     description:
-      "A recruitment system for a non-consultancy, non-NGO organization that works with multiple sectors globally to provide solutions and services.",
+      "A recruitment system built for a global NGO delivering solutions and services across multiple sectors worldwide.",
     image: "/images/projects/tmarecruitment.png",
     gitUrl: null,
     previewUrl: "https://recruitment.tmaglobal.org/",
