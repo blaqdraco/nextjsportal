@@ -1,100 +1,115 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import { EXPERIENCES } from "../config/experience";
-import { motion } from "framer-motion";
-
-const getYear = (str) => {
-  if (!str) return "";
-  const m = String(str).match(/(\d{4})/);
-  return m ? m[1] : String(str);
-};
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function ExperienceSection() {
-  const sectionVariants = {
-    hidden: { opacity: 0, y: 24 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.55, ease: "easeOut", when: "beforeChildren", staggerChildren: 0.12 },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 18, scale: 0.98 },
-    visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.45, ease: "easeOut" } },
-  };
-
-  // Group experiences by start year
-  const groups = EXPERIENCES.reduce((acc, it) => {
-    const y = getYear(it.start);
-    acc[y] = acc[y] || [];
-    acc[y].push(it);
-    return acc;
-  }, {});
-
-  const yearsDesc = Object.keys(groups).sort((a, b) => Number(b) - Number(a));
+  const [openIdx, setOpenIdx] = useState(0);
 
   return (
-    <motion.section
-      id="experience"
-      className="py-12 lg:py-16"
-      variants={sectionVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
-    >
-      <motion.h2 className="mb-6 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight" variants={itemVariants}>
-        Work Experience
+    <section id="experience" className="relative py-12 lg:py-20 overflow-hidden">
+      {/* Ambient glows */}
+      <div aria-hidden className="pointer-events-none absolute -left-48 top-0 h-[520px] w-[520px] rounded-full bg-cyan-500/10 blur-[130px]" />
+      <div aria-hidden className="pointer-events-none absolute right-0 bottom-0 h-[320px] w-[320px] rounded-full bg-emerald-500/8 blur-[100px]" />
+
+      <motion.h2
+        className="relative mb-10 text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+      >
+        Experience
       </motion.h2>
 
-      <div
-        className="corner-frame relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03] p-6 shadow-[0_18px_60px_rgba(0,0,0,0.18)] sm:p-8 lg:p-10"
-        style={{ "--frame-accent": "34 211 238" }}
-      >
-        <span className="corner-frame__corner corner-frame__corner--tl" aria-hidden="true" />
-        <span className="corner-frame__corner corner-frame__corner--tr" aria-hidden="true" />
-        <span className="corner-frame__corner corner-frame__corner--bl" aria-hidden="true" />
-        <span className="corner-frame__corner corner-frame__corner--br" aria-hidden="true" />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(34,211,238,0.12),transparent_36%),radial-gradient(circle_at_bottom_right,rgba(255,255,255,0.05),transparent_34%)]" />
-
-        <div className="relative grid gap-8 lg:grid-cols-[220px_minmax(0,1fr)] lg:items-start">
-          <div className="self-start lg:pr-6">
-            <p className="text-xs uppercase tracking-[0.35em] text-cyan-300/70">Experience</p>
-            <div className="mt-6 h-px w-16 bg-gradient-to-r from-cyan-300/80 to-transparent" />
-          </div>
-
-          <div className="space-y-8 lg:border-l lg:border-white/10 lg:pl-8">
-            {yearsDesc.map((year) => (
-              <motion.div key={year} className="relative" variants={itemVariants}>
-                <div className="mb-4 flex items-center gap-3">
-                  <span className="h-2.5 w-2.5 rounded-full bg-cyan-300/80 shadow-[0_0_0_4px_rgba(34,211,238,0.12)]" />
-                  <div className="text-lg font-semibold text-slate-100">{year}</div>
+      <div className="relative divide-y divide-white/[0.08]">
+        {EXPERIENCES.map((item, idx) => {
+          const isOpen = openIdx === idx;
+          return (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: idx * 0.06 }}
+            >
+              {/* Row header */}
+              <button
+                className="w-full py-6 sm:py-7 flex items-center gap-4 text-left group"
+                onClick={() => setOpenIdx(isOpen ? null : idx)}
+                aria-expanded={isOpen}
+              >
+                {/* Left: org + role */}
+                <div className="flex-1 min-w-0">
+                  <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight tracking-tight group-hover:text-cyan-100 transition-colors duration-200 truncate">
+                    {item.org}
+                  </div>
+                  <div className="mt-1.5 text-sm sm:text-base text-slate-400 font-medium">
+                    {item.title}
+                    {item.location ? <span className="text-slate-500"> · {item.location}</span> : null}
+                  </div>
                 </div>
 
-                <div className="space-y-4">
-                  {groups[year].map((item, idx) => (
-                    <motion.article
-                      key={idx}
-                      className="corner-frame relative overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b0c]/70 p-5 shadow-[0_12px_30px_rgba(0,0,0,0.16)] backdrop-blur-sm"
-                      style={{ "--frame-accent": "34 211 238" }}
-                      variants={itemVariants}
-                      whileHover={{ y: -3, scale: 1.01 }}
-                      transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                    >
-                      <span className="corner-frame__corner corner-frame__corner--tl" aria-hidden="true" />
-                      <span className="corner-frame__corner corner-frame__corner--tr" aria-hidden="true" />
-                      <span className="corner-frame__corner corner-frame__corner--bl" aria-hidden="true" />
-                      <span className="corner-frame__corner corner-frame__corner--br" aria-hidden="true" />
-                      <div className="text-base font-semibold text-white">{item.title}</div>
-                      <p className="mt-1 text-sm text-slate-300">
-                        <span className="font-medium">{item.org}</span>
-                        {item.location ? <span> • {item.location}</span> : null}
-                      </p>
-                      <p className="mt-1 text-xs text-slate-400">
-                        {item.start} — {item.end}
-                      </p>
+                {/* Right: date + toggle */}
+                <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+                  <span className="hidden sm:block text-sm font-mono text-cyan-400/60 tabular-nums">
+                    {item.start} — {item.end}
+                  </span>
+                  <div
+                    className={`flex items-center justify-center h-9 w-9 rounded-full border transition-all duration-300 ${
+                      isOpen
+                        ? "border-cyan-400/50 bg-cyan-400/10 text-cyan-300"
+                        : "border-white/20 bg-white/[0.04] text-white/50 group-hover:border-white/40 group-hover:text-white/80"
+                    }`}
+                  >
+                    <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                      {isOpen
+                        ? <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14" />
+                        : <path strokeLinecap="round" strokeLinejoin="round" d="M12 5v14M5 12h14" />}
+                    </svg>
+                  </div>
+                </div>
+              </button>
+
+              {/* Mobile date (shown when open) */}
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <motion.div
+                    key="mobile-date"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="sm:hidden -mt-3 mb-2 text-xs font-mono text-cyan-400/60"
+                  >
+                    {item.start} — {item.end}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+              {/* Expanded content */}
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <motion.div
+                    key="content"
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3, ease: "easeInOut" }}
+                    className="overflow-hidden"
+                  >
+                    <div className="pb-7 lg:pl-4">
+                      {item.bullets?.length ? (
+                        <ul className="space-y-3 mb-5">
+                          {item.bullets.map((b, i) => (
+                            <li key={i} className="flex items-start gap-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+                              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400/60" />
+                              {b}
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
                       {item.tags?.length ? (
-                        <div className="mt-3 flex flex-wrap gap-1.5">
+                        <div className="flex flex-wrap gap-1.5">
                           {item.tags.map((tag) => (
                             <span
                               key={tag}
@@ -105,33 +120,24 @@ export default function ExperienceSection() {
                           ))}
                         </div>
                       ) : null}
-                      {item.bullets?.length ? (
-                        <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-300 leading-relaxed">
-                          {item.bullets.map((b, i) => (
-                            <li key={i}>{b}</li>
-                          ))}
-                        </ul>
-                      ) : null}
                       {item.link ? (
-                        <p className="mt-2 text-sm">
-                          <a
-                            className="text-cyan-300 underline decoration-cyan-300/40 underline-offset-4 hover:text-cyan-200"
-                            href={item.link}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            Learn more
-                          </a>
-                        </p>
+                        <a
+                          className="mt-3 inline-block text-sm text-cyan-300 underline decoration-cyan-300/40 underline-offset-4 hover:text-cyan-200"
+                          href={item.link}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Learn more
+                        </a>
                       ) : null}
-                    </motion.article>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
+          );
+        })}
       </div>
-    </motion.section>
+    </section>
   );
 }

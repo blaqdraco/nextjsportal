@@ -52,9 +52,9 @@ const ProjectCard = ({
           backgroundPosition: imgPosition ?? "center top",
         }}
       >
-        {/* Hover overlay — public links */}
+        {/* Hover overlay — public links (desktop only) */}
         {hasLinks && (
-          <div className="absolute inset-0 flex items-center justify-center gap-3 bg-[#060f1c]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-sm">
+          <div className="hidden md:flex absolute inset-0 items-center justify-center gap-3 bg-[#060f1c]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-sm">
             {gitUrl && (
               <Link
                 href={gitUrl}
@@ -90,7 +90,7 @@ const ProjectCard = ({
 
         {/* Hover overlay — private projects */}
         {isPrivate && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#060f1c]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-sm">
+          <div className="hidden md:flex absolute inset-0 flex-col items-center justify-center gap-3 bg-[#060f1c]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-sm">
             <button
               onClick={handleRequestDemo}
               className="flex items-center gap-2 rounded-full border border-fuchsia-400/30 bg-fuchsia-400/10 px-4 py-2 text-sm font-medium text-fuchsia-200 transition hover:bg-fuchsia-400/20"
@@ -122,6 +122,35 @@ const ProjectCard = ({
           )}
         </div>
         <p className="text-[#8892a4] text-sm leading-relaxed flex-1">{description}</p>
+
+        {/* Mobile-only action buttons (always visible on small screens) */}
+        {hasLinks && (
+          <div className="flex flex-wrap items-center gap-2 mt-3 md:hidden">
+            {gitUrl && (
+              <Link
+                href={gitUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium text-white"
+              >
+                <CodeBracketIcon className="h-3.5 w-3.5" />
+                GitHub
+              </Link>
+            )}
+            {previewUrl && (
+              <Link
+                href={previewUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1.5 text-xs font-medium text-cyan-200"
+              >
+                <EyeIcon className="h-3.5 w-3.5" />
+                Live Demo
+              </Link>
+            )}
+          </div>
+        )}
+
       </div>
     </div>
   );

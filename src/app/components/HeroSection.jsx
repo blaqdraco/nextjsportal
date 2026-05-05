@@ -24,7 +24,7 @@ const AboutMeSection = () => {
           initial={{ opacity: 0, x: -32 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="col-span-12 sm:col-span-7 place-self-center text-center sm:text-left"
+          className="sm:col-span-7 w-full min-w-0 self-center text-center sm:text-left"
         >
           {/* Available badge */}
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/5 px-4 py-1.5 mb-6 font-mono text-xs text-cyan-300">
@@ -33,7 +33,7 @@ const AboutMeSection = () => {
           </div>
 
           {/* Terminal window */}
-          <div className="mb-5 rounded-xl border border-white/[0.06] bg-[#0d1b2a] p-4 font-mono text-sm shadow-inner">
+          <div className="mb-5 rounded-xl border border-white/[0.06] bg-[#0d1b2a] p-4 font-mono text-sm shadow-inner overflow-hidden">
             <div className="flex items-center gap-1.5 mb-3">
               <span className="h-2.5 w-2.5 rounded-full bg-red-500/70" />
               <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/70" />
@@ -42,7 +42,7 @@ const AboutMeSection = () => {
             </div>
             <span className="text-slate-400 mr-2">$</span>
             <span
-              className={typeAnimationSequences[currentIdx].color + " font-bold text-xl sm:text-2xl lg:text-3xl transition-colors duration-300"}
+              className={typeAnimationSequences[currentIdx].color + " font-bold text-base sm:text-2xl lg:text-3xl transition-colors duration-300"}
               style={{ minHeight: "2.5rem" }}
             >
               <TypeAnimation
@@ -103,7 +103,7 @@ const AboutMeSection = () => {
           initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
-          className="col-span-12 sm:col-span-5 place-self-center"
+          className="sm:col-span-5 place-self-center"
         >
           <div className="relative w-[220px] h-[220px] lg:w-[340px] lg:h-[340px] mx-auto">
             <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-cyan-500 via-fuchsia-500 to-emerald-400 blur-2xl opacity-25 animate-pulse" />

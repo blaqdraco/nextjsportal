@@ -52,9 +52,9 @@ const EmailSection = () => {
   };
 
   return (
-    <section id="contact" className="py-16 lg:py-24 relative">
+    <section id="contact" className="py-16 lg:py-24 relative overflow-hidden">
       {/* Ambient glow */}
-      <div aria-hidden className="pointer-events-none absolute -left-24 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-fuchsia-600/10 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute left-0 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-fuchsia-600/10 blur-3xl" />
 
       <div className="grid md:grid-cols-2 gap-10 lg:gap-16 relative z-10">
         {/* ── Left ── */}

@@ -24,7 +24,7 @@ const AchievementsSection = () => {
         <span className="corner-frame__corner corner-frame__corner--br" aria-hidden="true" />
         {/* Ambient gradient */}
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(34,211,238,0.07),transparent_50%)]" />
-        <div className="relative grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-0 sm:divide-x sm:divide-white/[0.06]">
+        <div className="relative grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-0 md:divide-x md:divide-white/[0.06]">
           {achievementsList.map((achievement, index) => (
             <div key={index} className="flex flex-col items-center justify-center text-center px-4">
               <h2 className="text-white text-3xl sm:text-4xl font-extrabold tracking-tight flex items-baseline gap-0.5">

@@ -71,7 +71,7 @@ const projectsData = [
     title: "K Pharmacy",
     description:
       "A comprehensive pharmacy track record management system designed to streamline daily operations for pharmacies. Features include medicine inventory management, sales tracking with Cash and M-Pesa payment support, purchase order management, supplier records, detailed financial reports, and role-based access control. The system provides real-time dashboards with visual analytics to help pharmacists monitor stock levels, current sales, and revenue trends — enabling smarter, faster, and more accurate pharmacy management.",
-    image: "/images/projects/Screenshot 2026-05-05 161057.png",
+    image: "/images/projects/kpharmacy.png",
     gitUrl: null,
     previewUrl: "https://kpharmacy.site/",
     isCurrent: true,
@@ -102,7 +102,7 @@ const ProjectsSection = () => {
         <div className="hidden sm:block h-px flex-1 mx-8 bg-gradient-to-r from-white/5 to-transparent" />
       </div>
 
-      <ul ref={ref} className="grid gap-5 md:grid-cols-2 xl:grid-cols-3 auto-rows-fr">
+      <ul ref={ref} className="grid gap-5 md:grid-cols-2 xl:grid-cols-3 md:auto-rows-fr">
         {/* Featured tile — spans 2 columns */}
         <motion.li
           key={featured.id}
