@@ -17,10 +17,10 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata = {
   metadataBase: new URL('https://nextjs-portfolio.example.com'),
   title: {
-    default: 'Portfolio',
-    template: '%s | Portfolio',
+    default: 'Imani Kirenga | Software Developer',
+    template: '%s | Imani Kirenga',
   },
-  description: 'My Next.js portfolio.',
+  description: 'Software Developer & Digital Solutions Expert based in Tanzania.',
   icons: {
     icon: '/images/favicon.png',
     shortcut: '/images/favicon.png',
@@ -30,10 +30,10 @@ export const metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: 'Portfolio',
-    description: 'My Next.js portfolio.',
+    title: 'Imani Kirenga | Software Developer',
+    description: 'Software Developer & Digital Solutions Expert based in Tanzania.',
     url: 'https://nextjs-portfolio.example.com/',
-    siteName: 'Portfolio',
+    siteName: 'Imani Kirenga',
     images: [
       {
         url: 'https://nextjs-portfolio.example.com/og-image.jpg',
@@ -47,8 +47,8 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Portfolio',
-    description: 'My Next.js portfolio.',
+    title: 'Imani Kirenga | Software Developer',
+    description: 'Software Developer & Digital Solutions Expert based in Tanzania.',
     images: ['https://nextjs-portfolio.example.com/og-image.jpg'],
   },
   robots: {
