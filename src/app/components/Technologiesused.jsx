@@ -59,11 +59,12 @@ export default function Technologiesused() {
       `}</style>
 
       <div className="mb-10 md:mb-12">
-        <p className="text-xs uppercase tracking-[0.3em] text-cyan-400/70 font-mono mb-2">Collaborations</p>
-        <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-          Institutions Partnered With
+        <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight">
+          Institutions I have{" "}
+          <span className="bg-gradient-to-r from-cyan-400 to-fuchsia-500 bg-clip-text text-transparent italic">partnered</span>{" "}
+          with.
         </h2>
-        <p className="mt-3 text-[#8892a4] text-sm max-w-xl">
+        <p className="mt-4 text-[#8892a4] text-sm max-w-xl">
           Organisations and institutions I have worked with or delivered solutions for.
         </p>
       </div>
