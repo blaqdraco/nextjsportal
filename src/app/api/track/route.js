@@ -40,6 +40,8 @@ export async function POST(req) {
     // Geolocate the IP (skip private/local addresses)
     let country = null
     let city = null
+    let latitude = null
+    let longitude = null
     const isPrivateIp =
       ip === 'unknown' ||
       ip === '127.0.0.1' ||
@@ -58,6 +60,8 @@ export async function POST(req) {
           const geo = await geoRes.json()
           country = geo.country_name || null
           city = geo.city || null
+          latitude = geo.latitude || null
+          longitude = geo.longitude || null
         }
       } catch {
         // geo lookup failed — continue without it
@@ -78,6 +82,8 @@ export async function POST(req) {
       timezone: body.timezone || null,
       country,
       city,
+      latitude,
+      longitude,
     })
 
     if (error) {

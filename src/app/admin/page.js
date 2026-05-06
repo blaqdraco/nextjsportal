@@ -1,5 +1,6 @@
 'use client'
-import { useState, useMemo } from 'react'
+import { useState, useMemo, lazy, Suspense } from 'react'
+const VisitorMap = lazy(() => import('../components/VisitorMap'))
 
 export default function AdminPage() {
   const [secret, setSecret] = useState('')
@@ -10,6 +11,8 @@ export default function AdminPage() {
   const [filter, setFilter] = useState('')
   const [sortKey, setSortKey] = useState('created_at')
   const [sortDir, setSortDir] = useState('desc')
+  const [page, setPage] = useState(1)
+  const PAGE_SIZE = 25
 
   async function login(e) {
     e.preventDefault()
@@ -48,6 +51,7 @@ export default function AdminPage() {
   function toggleSort(key) {
     if (sortKey === key) setSortDir(d => d === 'asc' ? 'desc' : 'asc')
     else { setSortKey(key); setSortDir('desc') }
+    setPage(1)
   }
 
   const filtered = useMemo(() => {
@@ -73,6 +77,9 @@ export default function AdminPage() {
       return sortDir === 'asc' ? cmp : -cmp
     })
   }, [filtered, sortKey, sortDir])
+
+  const totalPages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE))
+  const paginated = sorted.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
 
   // Stats
   const totalVisits = visitors.length
@@ -159,12 +166,23 @@ export default function AdminPage() {
           ))}
         </div>
 
+        {/* Visitor Map */}
+        <div className="mb-8">
+          <Suspense fallback={
+            <div className="bg-[#112240] border border-cyan-900/50 rounded-2xl h-64 flex items-center justify-center text-slate-500 text-sm">
+              Loading map...
+            </div>
+          }>
+            <VisitorMap visitors={visitors} />
+          </Suspense>
+        </div>
+
         {/* Filter */}
         <input
           type="text"
           placeholder="Filter by IP, country, city, device, browser, page..."
           value={filter}
-          onChange={e => setFilter(e.target.value)}
+          onChange={e => { setFilter(e.target.value); setPage(1) }}
           className="w-full mb-4 px-4 py-3 rounded-lg bg-[#112240] border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500"
         />
 
@@ -198,14 +216,14 @@ export default function AdminPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800">
-              {sorted.length === 0 && (
+              {paginated.length === 0 && (
                 <tr>
                   <td colSpan={12} className="px-4 py-8 text-center text-slate-500">
                     {loading ? 'Loading...' : 'No records found'}
                   </td>
                 </tr>
               )}
-              {sorted.map((v) => (
+              {paginated.map((v) => (
                 <tr key={v.id} className="bg-[#0a192f] hover:bg-[#112240] transition-colors">
                   <td className="px-4 py-3 whitespace-nowrap text-slate-300">
                     {v.created_at ? new Date(v.created_at).toLocaleString() : '—'}
@@ -229,9 +247,58 @@ export default function AdminPage() {
           </table>
         </div>
 
-        <p className="text-center text-slate-600 text-xs mt-6">
-          {sorted.length} of {totalVisits} records
-        </p>
+        {/* Pagination */}
+        <div className="flex flex-wrap items-center justify-between gap-4 mt-5">
+          <p className="text-slate-500 text-xs">
+            {sorted.length === 0 ? '0' : `${(page - 1) * PAGE_SIZE + 1}–${Math.min(page * PAGE_SIZE, sorted.length)}`} of {sorted.length} records
+            {sorted.length !== totalVisits && ` (filtered from ${totalVisits})`}
+          </p>
+          <div className="flex items-center gap-1">
+            <button
+              onClick={() => setPage(1)}
+              disabled={page === 1}
+              className="px-2 py-1.5 rounded bg-[#112240] border border-slate-700 text-xs text-slate-400 hover:border-cyan-500 disabled:opacity-30 disabled:cursor-not-allowed"
+            >«</button>
+            <button
+              onClick={() => setPage(p => Math.max(1, p - 1))}
+              disabled={page === 1}
+              className="px-3 py-1.5 rounded bg-[#112240] border border-slate-700 text-xs text-slate-400 hover:border-cyan-500 disabled:opacity-30 disabled:cursor-not-allowed"
+            >‹ Prev</button>
+            {Array.from({ length: totalPages }, (_, i) => i + 1)
+              .filter(p => p === 1 || p === totalPages || Math.abs(p - page) <= 2)
+              .reduce((acc, p, idx, arr) => {
+                if (idx > 0 && p - arr[idx - 1] > 1) acc.push('…')
+                acc.push(p)
+                return acc
+              }, [])
+              .map((p, idx) =>
+                p === '…' ? (
+                  <span key={`ellipsis-${idx}`} className="px-2 text-slate-600 text-xs">…</span>
+                ) : (
+                  <button
+                    key={p}
+                    onClick={() => setPage(p)}
+                    className={`px-3 py-1.5 rounded border text-xs transition ${
+                      page === p
+                        ? 'bg-cyan-500/20 border-cyan-500 text-cyan-400 font-semibold'
+                        : 'bg-[#112240] border-slate-700 text-slate-400 hover:border-cyan-500'
+                    }`}
+                  >{p}</button>
+                )
+              )
+            }
+            <button
+              onClick={() => setPage(p => Math.min(totalPages, p + 1))}
+              disabled={page === totalPages}
+              className="px-3 py-1.5 rounded bg-[#112240] border border-slate-700 text-xs text-slate-400 hover:border-cyan-500 disabled:opacity-30 disabled:cursor-not-allowed"
+            >Next ›</button>
+            <button
+              onClick={() => setPage(totalPages)}
+              disabled={page === totalPages}
+              className="px-2 py-1.5 rounded bg-[#112240] border border-slate-700 text-xs text-slate-400 hover:border-cyan-500 disabled:opacity-30 disabled:cursor-not-allowed"
+            >»</button>
+          </div>
+        </div>
       </div>
     </div>
   )
