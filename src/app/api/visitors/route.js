@@ -28,6 +28,24 @@ export async function DELETE(req) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
+  let ids = null
+  try {
+    const body = await req.json()
+    ids = body?.ids
+  } catch {}
+
+  if (Array.isArray(ids) && ids.length > 0) {
+    const { error } = await supabase
+      .from('visitors')
+      .delete()
+      .in('id', ids)
+
+    if (error) {
+      return NextResponse.json({ error: error.message }, { status: 500 })
+    }
+    return NextResponse.json({ ok: true })
+  }
+
   // Delete all rows (Supabase requires a filter for delete)
   const { error } = await supabase
     .from('visitors')

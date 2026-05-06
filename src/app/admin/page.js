@@ -1,5 +1,5 @@
 'use client'
-import { useState, useMemo, lazy, Suspense } from 'react'
+import { useState, useMemo, lazy, Suspense, useEffect } from 'react'
 const VisitorMap = lazy(() => import('../components/VisitorMap'))
 
 export default function AdminPage() {
@@ -13,6 +13,12 @@ export default function AdminPage() {
   const [sortDir, setSortDir] = useState('desc')
   const [page, setPage] = useState(1)
   const PAGE_SIZE = 25
+  const [selectedIds, setSelectedIds] = useState(new Set())
+
+  // Clear selection when navigating to a different page
+  useEffect(() => {
+    setSelectedIds(new Set())
+  }, [page])
 
   async function login(e) {
     e.preventDefault()
@@ -80,6 +86,49 @@ export default function AdminPage() {
 
   const totalPages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE))
   const paginated = sorted.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
+
+  const pageIds = paginated.map(v => v.id)
+  const allPageSelected = pageIds.length > 0 && pageIds.every(id => selectedIds.has(id))
+
+  function toggleRow(id) {
+    setSelectedIds(prev => {
+      const next = new Set(prev)
+      if (next.has(id)) next.delete(id)
+      else next.add(id)
+      return next
+    })
+  }
+
+  function togglePageAll() {
+    if (allPageSelected) {
+      setSelectedIds(prev => {
+        const next = new Set(prev)
+        pageIds.forEach(id => next.delete(id))
+        return next
+      })
+    } else {
+      setSelectedIds(prev => {
+        const next = new Set(prev)
+        pageIds.forEach(id => next.add(id))
+        return next
+      })
+    }
+  }
+
+  async function deleteSelected() {
+    const ids = [...selectedIds]
+    if (ids.length === 0) return
+    if (!confirm(`Delete ${ids.length} selected record${ids.length !== 1 ? 's' : ''}? This cannot be undone.`)) return
+    const res = await fetch(`/api/visitors?secret=${encodeURIComponent(secret)}`, {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ids }),
+    })
+    if (res.ok) {
+      setVisitors(prev => prev.filter(v => !selectedIds.has(v.id)))
+      setSelectedIds(new Set())
+    }
+  }
 
   // Stats
   const totalVisits = visitors.length
@@ -186,11 +235,36 @@ export default function AdminPage() {
           className="w-full mb-4 px-4 py-3 rounded-lg bg-[#112240] border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500"
         />
 
+        {/* Selection action bar */}
+        <div className="flex items-center justify-between mb-2 min-h-[36px]">
+          <label className="flex items-center gap-2 cursor-pointer select-none text-sm text-slate-400">
+            <input
+              type="checkbox"
+              checked={allPageSelected}
+              onChange={togglePageAll}
+              className="w-4 h-4 rounded border-slate-600 accent-cyan-500 cursor-pointer"
+            />
+            Select all on page
+            {selectedIds.size > 0 && (
+              <span className="ml-1 text-cyan-400 font-semibold">({selectedIds.size} selected)</span>
+            )}
+          </label>
+          {selectedIds.size > 0 && (
+            <button
+              onClick={deleteSelected}
+              className="px-4 py-1.5 rounded-lg bg-red-900/40 border border-red-700 hover:bg-red-900/70 text-sm text-red-300 font-semibold transition"
+            >
+              Delete {selectedIds.size} selected
+            </button>
+          )}
+        </div>
+
         {/* Table */}
         <div className="overflow-x-auto rounded-xl border border-slate-800">
           <table className="w-full text-sm text-left">
             <thead className="bg-[#112240] text-slate-400 uppercase text-xs">
               <tr>
+                <th className="px-4 py-3 w-10"></th>
                 {[
                   ['created_at', 'Time'],
                   ['ip', 'IP'],
@@ -218,13 +292,21 @@ export default function AdminPage() {
             <tbody className="divide-y divide-slate-800">
               {paginated.length === 0 && (
                 <tr>
-                  <td colSpan={12} className="px-4 py-8 text-center text-slate-500">
+                  <td colSpan={13} className="px-4 py-8 text-center text-slate-500">
                     {loading ? 'Loading...' : 'No records found'}
                   </td>
                 </tr>
               )}
               {paginated.map((v) => (
-                <tr key={v.id} className="bg-[#0a192f] hover:bg-[#112240] transition-colors">
+                <tr key={v.id} className={`transition-colors ${selectedIds.has(v.id) ? 'bg-cyan-900/20' : 'bg-[#0a192f] hover:bg-[#112240]'}`}>
+                  <td className="px-4 py-3 w-10">
+                    <input
+                      type="checkbox"
+                      checked={selectedIds.has(v.id)}
+                      onChange={() => toggleRow(v.id)}
+                      className="w-4 h-4 rounded border-slate-600 accent-cyan-500 cursor-pointer"
+                    />
+                  </td>
                   <td className="px-4 py-3 whitespace-nowrap text-slate-300">
                     {v.created_at ? new Date(v.created_at).toLocaleString() : '—'}
                   </td>
