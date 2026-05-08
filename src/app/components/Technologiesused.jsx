@@ -28,7 +28,7 @@ const INSTITUTIONS = [
     logo: "/images/udom.png",
   },
   {
-    name: "Dar es Salaam City\nElectricity Authority",
+    name: "Drug Control and\nEnforcement Authority",
     short: "DCEA",
     logo: "/images/dcea.png",
   },
