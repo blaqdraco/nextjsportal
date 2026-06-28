@@ -49,6 +49,17 @@ const projectsData = [
     statusLabel: "Under Construction",
   },
   {
+    id: 7,
+    title: "IFOP — Integrated Financial Operations Portal",
+    description:
+      "Private government platform for the Tanzania Ministry of Minerals. Centralized modular system for fund distribution, imprest and claims, approvals, and comprehensive audit trails — with multi-level fund distribution, role-based access control, and complete audit trail.",
+    image: "/images/projects/7.png",
+    gitUrl: null,
+    previewUrl: null,
+    isCurrent: true,
+    statusLabel: "In Development",
+  },
+  {
     id: 4,
     title: "DCEA Tanzania Authority Private Management System (MCIT)",
     description:
