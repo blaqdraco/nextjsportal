@@ -13,6 +13,12 @@ const ProjectCard = ({
   statusLabel = "Current Project",
   featured = false,
   imgPosition,
+  carousel = false,
+  accent = {
+    title: "from-cyan-200 via-cyan-400 to-teal-300",
+    frame: "34 211 238",
+    label: "text-cyan-400",
+  },
 }) => {
   const hasLinks = Boolean(gitUrl || previewUrl);
   const isPrivate = !hasLinks;
@@ -29,14 +35,16 @@ const ProjectCard = ({
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const imgHeight = featured
-    ? "h-60 md:h-80"
-    : "h-48 md:h-60";
+  const imgHeight = carousel
+    ? "h-44 sm:h-48"
+    : featured
+      ? "h-60 md:h-80"
+      : "h-48 md:h-60";
 
   return (
     <div
-      className="corner-frame group flex flex-col h-full rounded-2xl overflow-hidden border border-white/[0.07] bg-[#0d1b2a] shadow-[0_8px_32px_rgba(0,0,0,0.3)] transition-all duration-300 hover:border-cyan-400/20 hover:shadow-[0_16px_48px_rgba(34,211,238,0.1)]"
-      style={{ "--frame-accent": featured ? "34 211 238" : "96 165 250" }}
+      className={`corner-frame group flex flex-col h-full rounded-2xl overflow-hidden border border-white/[0.07] bg-[#0d1b2a] shadow-[0_8px_32px_rgba(0,0,0,0.3)] transition-all duration-300 hover:border-cyan-400/20 hover:shadow-[0_16px_48px_rgba(34,211,238,0.1)] ${carousel ? "min-h-[480px]" : ""}`}
+      style={{ "--frame-accent": accent.frame ?? (featured ? "34 211 238" : "96 165 250") }}
     >
       <span className="corner-frame__corner corner-frame__corner--tl" aria-hidden="true" />
       <span className="corner-frame__corner corner-frame__corner--tr" aria-hidden="true" />
@@ -111,17 +119,29 @@ const ProjectCard = ({
       </div>
 
       {/* Content */}
-      <div className="flex flex-col flex-1 p-5">
-        <div className="flex items-start justify-between gap-3 mb-2">
-          <h5 className="text-base font-semibold text-white leading-snug">{title}</h5>
+      <div className={`flex flex-col flex-1 ${carousel ? "p-6 gap-3" : "p-5"}`}>
+        <div className="flex items-start justify-between gap-3">
+          <h5
+            className={`font-display font-bold leading-snug bg-gradient-to-r ${accent.title} bg-clip-text text-transparent ${
+              carousel ? "text-xl sm:text-2xl" : "text-base"
+            }`}
+          >
+            {title}
+          </h5>
           {isCurrent && (
-            <span className="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/5 px-2.5 py-1 text-xs font-medium text-emerald-300">
+            <span className="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/5 px-2.5 py-1 text-xs sm:text-sm font-mono font-medium text-emerald-300">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               {statusLabel}
             </span>
           )}
         </div>
-        <p className="text-[#8892a4] text-sm leading-relaxed flex-1">{description}</p>
+        <p
+          className={`font-sans text-slate-300 leading-relaxed flex-1 ${
+            carousel ? "text-[15px] sm:text-base line-clamp-6" : "text-sm text-[#8892a4]"
+          }`}
+        >
+          {description}
+        </p>
 
         {/* Mobile-only action buttons (always visible on small screens) */}
         {hasLinks && (

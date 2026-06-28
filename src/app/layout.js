@@ -1,5 +1,5 @@
 import './globals.css'
-import { Space_Grotesk, JetBrains_Mono } from 'next/font/google'
+import { Space_Grotesk, JetBrains_Mono, Syne } from 'next/font/google'
 import NetworkBackground from './components/NetworkBackground'
 import VisitorTracker from './components/VisitorTracker'
 
@@ -12,6 +12,12 @@ const spaceGrotesk = Space_Grotesk({
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-mono',
+  display: 'swap',
+})
+
+const syne = Syne({
+  subsets: ['latin'],
+  variable: '--font-display',
   display: 'swap',
 })
 
@@ -61,7 +67,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} font-sans relative isolate overflow-x-hidden bg-[#0a192f]`}>
+      <body className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} ${syne.variable} font-sans relative isolate overflow-x-hidden bg-[#0a192f]`}>
         <NetworkBackground />
         <VisitorTracker />
         {children}

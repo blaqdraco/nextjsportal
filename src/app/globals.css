@@ -208,3 +208,18 @@ body {
 .corner-frame:focus-within .corner-frame__corner {
   opacity: 1;
 }
+
+/* ── Projects horizontal carousel ─────────────────────── */
+.projects-carousel-track {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  scroll-padding-inline: max(1.5rem, calc(50% - min(220px, 44vw)));
+}
+.projects-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+@media (min-width: 768px) {
+  .projects-carousel-track {
+    scroll-padding-inline: max(2rem, calc(50% - 220px));
+  }
+}

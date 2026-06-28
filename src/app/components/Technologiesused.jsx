@@ -39,8 +39,23 @@ const INSTITUTIONS = [
   },
 ];
 
+const INSTITUTION_ACCENTS = [
+  { short: "from-cyan-300 to-teal-400", label: "text-cyan-400", name: "text-cyan-50/90", ring: "ring-cyan-400/20" },
+  { short: "from-emerald-300 to-cyan-400", label: "text-emerald-400", name: "text-emerald-50/90", ring: "ring-emerald-400/20" },
+  { short: "from-sky-300 to-blue-400", label: "text-sky-400", name: "text-sky-50/90", ring: "ring-sky-400/20" },
+  { short: "from-fuchsia-300 to-pink-400", label: "text-fuchsia-400", name: "text-fuchsia-50/90", ring: "ring-fuchsia-400/20" },
+  { short: "from-violet-300 to-purple-400", label: "text-violet-400", name: "text-violet-50/90", ring: "ring-violet-400/20" },
+  { short: "from-amber-300 to-orange-400", label: "text-amber-400", name: "text-amber-50/90", ring: "ring-amber-400/20" },
+  { short: "from-rose-300 to-red-400", label: "text-rose-400", name: "text-rose-50/90", ring: "ring-rose-400/20" },
+];
+
 /* Duplicate the list so the marquee loops seamlessly */
-const TRACK = [...INSTITUTIONS, ...INSTITUTIONS];
+const TRACK = INSTITUTIONS.map((inst, i) => ({
+  ...inst,
+  accent: INSTITUTION_ACCENTS[i % INSTITUTION_ACCENTS.length],
+}));
+
+const MARQUEE_TRACK = [...TRACK, ...TRACK];
 
 export default function Technologiesused() {
   return (
@@ -59,50 +74,63 @@ export default function Technologiesused() {
       `}</style>
 
       <div className="mb-10 md:mb-12">
-        <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight">
-          Institutions I have{" "}
-          <span className="bg-gradient-to-r from-cyan-400 to-fuchsia-500 bg-clip-text text-transparent italic">partnered</span>{" "}
-          with.
+        <p className="font-mono text-xs uppercase tracking-[0.35em] text-fuchsia-400/80 mb-3">
+          Collaborations
+        </p>
+        <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight">
+          <span className="text-white">Institutions I have </span>
+          <span className="bg-gradient-to-r from-fuchsia-300 via-fuchsia-400 to-cyan-400 bg-clip-text text-transparent italic">
+            partnered
+          </span>
+          <span className="text-white"> with.</span>
         </h2>
-        <p className="mt-4 text-[#8892a4] text-sm max-w-xl">
+        <p className="mt-4 font-sans text-slate-400 text-sm sm:text-base max-w-xl leading-relaxed">
           Organisations and institutions I have worked with or delivered solutions for.
         </p>
       </div>
 
       {/* Marquee wrapper — overflow hidden + edge fades */}
       <div className="relative overflow-hidden">
-        {/* Left fade */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-20 z-10"
-          style={{ background: "linear-gradient(to right, #0a0f1e 0%, transparent 100%)" }} />
-        {/* Right fade */}
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-20 z-10"
-          style={{ background: "linear-gradient(to left, #0a0f1e 0%, transparent 100%)" }} />
+        <div
+          className="pointer-events-none absolute inset-y-0 left-0 w-20 z-10"
+          style={{ background: "linear-gradient(to right, #0a192f 0%, transparent 100%)" }}
+        />
+        <div
+          className="pointer-events-none absolute inset-y-0 right-0 w-20 z-10"
+          style={{ background: "linear-gradient(to left, #0a192f 0%, transparent 100%)" }}
+        />
 
         <div className="institutions-track flex gap-8 w-max py-4">
-          {TRACK.map((inst, idx) => (
+          {MARQUEE_TRACK.map((inst, idx) => (
             <div
               key={idx}
-              className="
+              className={`
                 flex-shrink-0 flex flex-col items-center justify-center gap-5
-                w-56 sm:w-64 text-center
+                w-60 sm:w-72 text-center
                 transition-all duration-300
                 hover:-translate-y-1
-              "
+              `}
             >
-              <div className="relative h-44 w-44 sm:h-52 sm:w-52 flex items-center justify-center">
+              <div
+                className={`relative h-44 w-44 sm:h-52 sm:w-52 flex items-center justify-center rounded-2xl ring-1 ${inst.accent.ring} bg-white/[0.02]`}
+              >
                 <Image
                   src={inst.logo}
                   alt={inst.name.replace(/\n/g, " ")}
                   fill
-                  className="object-contain drop-shadow-lg"
+                  className="object-contain drop-shadow-lg p-3"
                   sizes="208px"
                 />
               </div>
               <div>
-                <p className="text-xs font-mono font-bold text-cyan-400/90 uppercase tracking-widest mb-1">
+                <p
+                  className={`font-mono text-sm sm:text-base font-bold uppercase tracking-[0.2em] mb-2 bg-gradient-to-r ${inst.accent.short} bg-clip-text text-transparent`}
+                >
                   {inst.short}
                 </p>
-                <p className="text-xs sm:text-sm text-slate-400 leading-snug whitespace-pre-line">
+                <p
+                  className={`font-display text-sm sm:text-base font-semibold leading-snug whitespace-pre-line ${inst.accent.name}`}
+                >
                   {inst.name}
                 </p>
               </div>
@@ -113,5 +141,3 @@ export default function Technologiesused() {
     </section>
   );
 }
-
-

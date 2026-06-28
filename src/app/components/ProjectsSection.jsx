@@ -1,7 +1,8 @@
 "use client";
-import React, { useRef } from "react";
+import React, { useRef, useState, useEffect, useCallback } from "react";
 import ProjectCard from "./ProjectCard";
-import { motion, useInView } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
 
 const projectsData = [
   {
@@ -101,73 +102,257 @@ const projectsData = [
   },
 ];
 
-const ProjectsSection = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
+function getProjectAccent(project) {
+  if (project.featured) {
+    return {
+      title: "from-cyan-200 via-cyan-400 to-teal-300",
+      frame: "34 211 238",
+      label: "text-cyan-400",
+      dot: "bg-cyan-400",
+    };
+  }
+  if (!project.previewUrl && !project.gitUrl) {
+    return {
+      title: "from-fuchsia-200 via-fuchsia-400 to-rose-400",
+      frame: "232 121 249",
+      label: "text-fuchsia-400",
+      dot: "bg-fuchsia-400",
+    };
+  }
+  if (project.statusLabel === "In Development") {
+    return {
+      title: "from-amber-200 via-amber-400 to-orange-400",
+      frame: "251 191 36",
+      label: "text-amber-400",
+      dot: "bg-amber-400",
+    };
+  }
+  if (project.statusLabel === "Under Construction") {
+    return {
+      title: "from-violet-200 via-violet-400 to-purple-400",
+      frame: "167 139 250",
+      label: "text-violet-400",
+      dot: "bg-violet-400",
+    };
+  }
+  return {
+    title: "from-emerald-200 via-cyan-400 to-teal-300",
+    frame: "52 211 153",
+    label: "text-emerald-400",
+    dot: "bg-emerald-400",
+  };
+}
 
-  const cardVariants = {
-    initial: { y: 30, opacity: 0 },
-    animate: { y: 0, opacity: 1 },
+const ProjectsSection = () => {
+  const scrollRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+
+  const updateScrollState = useCallback(() => {
+    const container = scrollRef.current;
+    if (!container) return;
+
+    const containerRect = container.getBoundingClientRect();
+    const centerX = containerRect.left + containerRect.width / 2;
+
+    let closest = 0;
+    let minDist = Infinity;
+
+    Array.from(container.children).forEach((child, i) => {
+      const rect = child.getBoundingClientRect();
+      const childCenterX = rect.left + rect.width / 2;
+      const dist = Math.abs(centerX - childCenterX);
+      if (dist < minDist) {
+        minDist = dist;
+        closest = i;
+      }
+    });
+
+    setActiveIndex(closest);
+    setCanScrollLeft(container.scrollLeft > 8);
+    setCanScrollRight(
+      container.scrollLeft + container.clientWidth < container.scrollWidth - 8
+    );
+  }, []);
+
+  useEffect(() => {
+    const container = scrollRef.current;
+    if (!container) return;
+
+    updateScrollState();
+    container.addEventListener("scroll", updateScrollState, { passive: true });
+    window.addEventListener("resize", updateScrollState);
+    container.addEventListener("scrollend", updateScrollState);
+
+    return () => {
+      container.removeEventListener("scroll", updateScrollState);
+      window.removeEventListener("resize", updateScrollState);
+      container.removeEventListener("scrollend", updateScrollState);
+    };
+  }, [updateScrollState]);
+
+  const scrollToIndex = (index) => {
+    const container = scrollRef.current;
+    const child = container?.children[index];
+    if (!container || !child) return;
+
+    setActiveIndex(index);
+
+    const containerRect = container.getBoundingClientRect();
+    const childRect = child.getBoundingClientRect();
+    const delta =
+      childRect.left +
+      childRect.width / 2 -
+      (containerRect.left + containerRect.width / 2);
+
+    container.scrollBy({ left: delta, behavior: "smooth" });
   };
 
-  const [featured, ...rest] = projectsData;
+  const goPrev = () => scrollToIndex(Math.max(0, activeIndex - 1));
+  const goNext = () =>
+    scrollToIndex(Math.min(projectsData.length - 1, activeIndex + 1));
+
+  const activeProject = projectsData[activeIndex];
+  const activeAccent = getProjectAccent(activeProject);
 
   return (
     <section id="projects" className="py-12 lg:py-20">
-      <div className="flex items-end justify-between mb-8 md:mb-12">
-        <div>
-          <p className="text-xs uppercase tracking-[0.3em] text-cyan-400/70 font-mono mb-2">Portfolio</p>
-          <h2 className="text-4xl font-extrabold text-white tracking-tight">
-            My Projects
+      {/* Header */}
+      <div className="flex flex-col gap-6 mb-10 md:mb-14 md:flex-row md:items-end md:justify-between">
+        <div className="max-w-2xl">
+          <p className="font-mono text-xs uppercase tracking-[0.35em] text-cyan-400/80 mb-3">
+            Portfolio
+          </p>
+          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight">
+            <span className="text-white">Selected </span>
+            <span className="bg-gradient-to-r from-cyan-300 via-cyan-400 to-fuchsia-400 bg-clip-text text-transparent italic">
+              work
+            </span>
           </h2>
         </div>
-        <div className="hidden sm:block h-px flex-1 mx-8 bg-gradient-to-r from-white/5 to-transparent" />
+
+        <div className="flex items-center gap-4 shrink-0">
+          <span className="font-mono text-sm text-slate-500 tabular-nums">
+            <span className="text-cyan-400 text-lg font-semibold">
+              {String(activeIndex + 1).padStart(2, "0")}
+            </span>
+            <span className="mx-1.5 opacity-40">/</span>
+            {String(projectsData.length).padStart(2, "0")}
+          </span>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={goPrev}
+              disabled={!canScrollLeft}
+              aria-label="Previous project"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white transition hover:border-cyan-400/40 hover:bg-cyan-400/10 disabled:opacity-25 disabled:cursor-not-allowed"
+            >
+              <ChevronLeftIcon className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              onClick={goNext}
+              disabled={!canScrollRight}
+              aria-label="Next project"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white transition hover:border-cyan-400/40 hover:bg-cyan-400/10 disabled:opacity-25 disabled:cursor-not-allowed"
+            >
+              <ChevronRightIcon className="h-5 w-5" />
+            </button>
+          </div>
+        </div>
       </div>
 
-      <ul ref={ref} className="grid gap-5 md:grid-cols-2 xl:grid-cols-3 md:auto-rows-fr">
-        {/* Featured tile — spans 2 columns */}
-        <motion.li
-          key={featured.id}
-          variants={cardVariants}
-          initial="initial"
-          animate={isInView ? "animate" : "initial"}
-          transition={{ duration: 0.35 }}
-          className="md:col-span-2 xl:col-span-2"
-        >
-          <ProjectCard
-            title={featured.title}
-            description={featured.description}
-            imgUrl={featured.image}
-            imgPosition={featured.imgPosition}
-            gitUrl={featured.gitUrl}
-            previewUrl={featured.previewUrl}
-            isCurrent={featured.isCurrent}
-            statusLabel={featured.statusLabel}
-            featured={true}
-          />
-        </motion.li>
+      {/* Carousel — breaks out of container for full-bleed slide feel */}
+      <div className="relative -mx-6 sm:-mx-12">
+        <div
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 sm:w-24"
+          style={{
+            background:
+              "linear-gradient(to right, rgba(10,25,47,0.95) 0%, transparent 100%)",
+          }}
+        />
+        <div
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 sm:w-24"
+          style={{
+            background:
+              "linear-gradient(to left, rgba(10,25,47,0.95) 0%, transparent 100%)",
+          }}
+        />
 
-        {/* Regular tiles */}
-        {rest.map((project, index) => (
-          <motion.li
-            key={project.id}
-            variants={cardVariants}
-            initial="initial"
-            animate={isInView ? "animate" : "initial"}
-            transition={{ duration: 0.3, delay: (index + 1) * 0.12 }}
+        <ul
+          ref={scrollRef}
+          className="projects-carousel-track flex gap-5 sm:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth py-4 px-6 sm:px-12"
+        >
+          {projectsData.map((project, index) => {
+            const isActive = activeIndex === index;
+            const accent = getProjectAccent(project);
+            return (
+              <motion.li
+                key={project.id}
+                animate={{
+                  scale: isActive ? 1 : 0.9,
+                  opacity: isActive ? 1 : 0.45,
+                  y: isActive ? 0 : 12,
+                }}
+                transition={{ type: "spring", stiffness: 260, damping: 28 }}
+                className="snap-center shrink-0 w-[min(460px,90vw)] list-none"
+              >
+                <ProjectCard
+                  title={project.title}
+                  description={project.description}
+                  imgUrl={project.image}
+                  imgPosition={project.imgPosition}
+                  gitUrl={project.gitUrl}
+                  previewUrl={project.previewUrl}
+                  isCurrent={project.isCurrent}
+                  statusLabel={project.statusLabel}
+                  featured={project.featured}
+                  carousel
+                  accent={accent}
+                />
+              </motion.li>
+            );
+          })}
+        </ul>
+      </div>
+
+      {/* Active project title + dots */}
+      <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeProject.id}
+            initial={{ opacity: 0, x: 24 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -24 }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
+            className="min-w-0"
           >
-            <ProjectCard
-              title={project.title}
-              description={project.description}
-              imgUrl={project.image}
-              gitUrl={project.gitUrl}
-              previewUrl={project.previewUrl}
-              isCurrent={project.isCurrent}
-              statusLabel={project.statusLabel}
+            <p className={`font-display text-2xl sm:text-3xl font-bold truncate bg-gradient-to-r ${activeAccent.title} bg-clip-text text-transparent`}>
+              {activeProject.title}
+            </p>
+          </motion.div>
+        </AnimatePresence>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {projectsData.map((project, index) => {
+            const accent = getProjectAccent(project);
+            return (
+            <button
+              key={project.id}
+              type="button"
+              onClick={() => scrollToIndex(index)}
+              aria-label={`Go to ${project.title}`}
+              aria-current={activeIndex === index ? "true" : undefined}
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                activeIndex === index
+                  ? `w-8 ${accent.dot}`
+                  : "w-1.5 bg-white/20 hover:bg-white/40"
+              }`}
             />
-          </motion.li>
-        ))}
-      </ul>
+          )})}
+        </div>
+      </div>
     </section>
   );
 };
