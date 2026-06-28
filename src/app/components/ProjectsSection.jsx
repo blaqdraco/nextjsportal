@@ -1,7 +1,7 @@
 "use client";
 import React, { useRef, useState, useEffect, useCallback } from "react";
 import ProjectCard from "./ProjectCard";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
 
 const projectsData = [
@@ -213,9 +213,6 @@ const ProjectsSection = () => {
   const goNext = () =>
     scrollToIndex(Math.min(projectsData.length - 1, activeIndex + 1));
 
-  const activeProject = projectsData[activeIndex];
-  const activeAccent = getProjectAccent(activeProject);
-
   return (
     <section id="projects" className="py-12 lg:py-20">
       {/* Header */}
@@ -317,23 +314,8 @@ const ProjectsSection = () => {
         </ul>
       </div>
 
-      {/* Active project title + dots */}
-      <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeProject.id}
-            initial={{ opacity: 0, x: 24 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -24 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
-            className="min-w-0"
-          >
-            <p className={`font-display text-2xl sm:text-3xl font-bold truncate bg-gradient-to-r ${activeAccent.title} bg-clip-text text-transparent`}>
-              {activeProject.title}
-            </p>
-          </motion.div>
-        </AnimatePresence>
-
+      {/* Dot navigation */}
+      <div className="mt-8 flex justify-center sm:justify-end">
         <div className="flex flex-wrap items-center gap-2">
           {projectsData.map((project, index) => {
             const accent = getProjectAccent(project);
