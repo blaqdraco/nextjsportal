@@ -1,5 +1,6 @@
 'use client'
 import { useState, useMemo, lazy, Suspense, useEffect } from 'react'
+import { classifyVisitor } from '@/lib/visitor-filters'
 const VisitorMap = lazy(() => import('../components/VisitorMap'))
 
 export default function AdminPage() {
@@ -9,6 +10,7 @@ export default function AdminPage() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [filter, setFilter] = useState('')
+  const [trafficFilter, setTrafficFilter] = useState('human')
   const [sortKey, setSortKey] = useState('created_at')
   const [sortDir, setSortDir] = useState('desc')
   const [page, setPage] = useState(1)
@@ -60,9 +62,26 @@ export default function AdminPage() {
     setPage(1)
   }
 
+  const classifiedVisitors = useMemo(
+    () => visitors.map(v => ({ ...v, trafficType: classifyVisitor(v) })),
+    [visitors]
+  )
+
+  const humanVisitors = useMemo(
+    () => classifiedVisitors.filter(v => v.trafficType === 'human'),
+    [classifiedVisitors]
+  )
+
+  const botVisitors = useMemo(
+    () => classifiedVisitors.filter(v => v.trafficType === 'bot'),
+    [classifiedVisitors]
+  )
+
+  const activeVisitors = trafficFilter === 'bot' ? botVisitors : humanVisitors
+
   const filtered = useMemo(() => {
     const q = filter.toLowerCase()
-    return visitors.filter(v =>
+    return activeVisitors.filter(v =>
       !q ||
       (v.ip || '').includes(q) ||
       (v.country || '').toLowerCase().includes(q) ||
@@ -73,7 +92,7 @@ export default function AdminPage() {
       (v.page || '').toLowerCase().includes(q) ||
       (v.timezone || '').toLowerCase().includes(q)
     )
-  }, [visitors, filter])
+  }, [activeVisitors, filter])
 
   const sorted = useMemo(() => {
     return [...filtered].sort((a, b) => {
@@ -131,14 +150,15 @@ export default function AdminPage() {
   }
 
   // Stats
-  const totalVisits = visitors.length
-  const uniqueIps = new Set(visitors.map(v => v.ip)).size
+  const statsSource = trafficFilter === 'bot' ? botVisitors : humanVisitors
+  const totalVisits = statsSource.length
+  const uniqueIps = new Set(statsSource.map(v => v.ip)).size
   const topCountry = useMemo(() => {
     const counts = {}
-    visitors.forEach(v => { if (v.country) counts[v.country] = (counts[v.country] || 0) + 1 })
+    statsSource.forEach(v => { if (v.country) counts[v.country] = (counts[v.country] || 0) + 1 })
     return Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] || '—'
-  }, [visitors])
-  const mobileCount = visitors.filter(v => v.device === 'Mobile').length
+  }, [statsSource])
+  const mobileCount = statsSource.filter(v => v.device === 'Mobile').length
 
   if (!authed) {
     return (
@@ -201,9 +221,28 @@ export default function AdminPage() {
         </div>
 
         {/* Stats */}
+        <div className="flex flex-wrap gap-2 mb-4">
+          {[
+            { key: 'human', label: `Human (${humanVisitors.length})` },
+            { key: 'bot', label: `Bots (${botVisitors.length})` },
+          ].map(({ key, label }) => (
+            <button
+              key={key}
+              onClick={() => { setTrafficFilter(key); setPage(1) }}
+              className={`px-4 py-2 rounded-lg border text-sm transition ${
+                trafficFilter === key
+                  ? 'bg-cyan-500/20 border-cyan-500 text-cyan-400 font-semibold'
+                  : 'bg-[#112240] border-slate-700 text-slate-400 hover:border-cyan-500'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
           {[
-            { label: 'Total Visits', value: totalVisits },
+            { label: trafficFilter === 'bot' ? 'Bot Visits' : 'Human Visits', value: totalVisits },
             { label: 'Unique IPs', value: uniqueIps },
             { label: 'Top Country', value: topCountry },
             { label: 'Mobile Visits', value: mobileCount },
@@ -222,7 +261,7 @@ export default function AdminPage() {
               Loading map...
             </div>
           }>
-            <VisitorMap visitors={visitors} />
+            <VisitorMap visitors={humanVisitors} />
           </Suspense>
         </div>
 
@@ -333,7 +372,7 @@ export default function AdminPage() {
         <div className="flex flex-wrap items-center justify-between gap-4 mt-5">
           <p className="text-slate-500 text-xs">
             {sorted.length === 0 ? '0' : `${(page - 1) * PAGE_SIZE + 1}–${Math.min(page * PAGE_SIZE, sorted.length)}`} of {sorted.length} records
-            {sorted.length !== totalVisits && ` (filtered from ${totalVisits})`}
+            {sorted.length !== activeVisitors.length && ` (filtered from ${activeVisitors.length})`}
           </p>
           <div className="flex items-center gap-1">
             <button

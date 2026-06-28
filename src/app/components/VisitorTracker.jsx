@@ -3,8 +3,11 @@ import { useEffect } from 'react'
 
 export default function VisitorTracker() {
   useEffect(() => {
+    const page = window.location.pathname
+    if (page === '/admin' || page.startsWith('/admin/')) return
+
     const payload = {
-      page: window.location.pathname,
+      page,
       referrer: document.referrer || null,
       language: navigator.language || null,
       screenWidth: window.screen.width,

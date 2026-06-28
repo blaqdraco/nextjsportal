@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { supabase } from '@/lib/supabase'
+import { shouldTrack } from '@/lib/visitor-filters'
 
 function parseUserAgent(ua) {
   if (!ua) return { device: 'Unknown', browser: 'Unknown', os: 'Unknown' }
@@ -34,6 +35,12 @@ export async function POST(req) {
     const realIp = req.headers.get('x-real-ip')
     const ip = forwarded ? forwarded.split(',')[0].trim() : (realIp || 'unknown')
     const userAgent = req.headers.get('user-agent') || ''
+    const page = body.page || '/'
+
+    const { track, reason } = shouldTrack({ ip, userAgent, page })
+    if (!track) {
+      return NextResponse.json({ ok: true, skipped: true, reason })
+    }
 
     const { device, browser, os } = parseUserAgent(userAgent)
 
@@ -75,7 +82,7 @@ export async function POST(req) {
       browser,
       os,
       referrer: body.referrer || null,
-      page: body.page || '/',
+      page,
       language: body.language || null,
       screen_width: body.screenWidth || null,
       screen_height: body.screenHeight || null,
