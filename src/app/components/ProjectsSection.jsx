@@ -60,6 +60,17 @@ const projectsData = [
     statusLabel: "Live",
   },
   {
+    id: 8,
+    title: "The Mining Local Content Forum 2026",
+    description:
+      "Official conference platform for the Tanzania Ministry of Minerals. This annual forum unites industry, government, and communities to drive sustainable development, local content participation, CSR transparency, and sustainable mining practices across Tanzania and the East African region — with delegate, exhibitor, and sponsor registration, programme management, speakers, gallery, and document publishing for Jul 22–24, 2026 at Malaika Beach, Mwanza.",
+    image: "/images/projects/8.png",
+    gitUrl: null,
+    previewUrl: "https://lcforum.tumemadini.go.tz/",
+    isCurrent: true,
+    statusLabel: "Live",
+  },
+  {
     id: 4,
     title: "DCEA Tanzania Authority Private Management System (MCIT)",
     description:
