@@ -55,9 +55,9 @@ const projectsData = [
       "Private government platform for the Tanzania Ministry of Minerals. Centralized modular system for fund distribution, imprest and claims, approvals, and comprehensive audit trails — with multi-level fund distribution, role-based access control, and complete audit trail.",
     image: "/images/projects/7.png",
     gitUrl: null,
-    previewUrl: null,
+    previewUrl: "https://ifop.madini.go.tz/",
     isCurrent: true,
-    statusLabel: "In Development",
+    statusLabel: "Live",
   },
   {
     id: 4,
