@@ -61,7 +61,7 @@ const Navbar = () => {
 
                 {/* Resume download */}
                 <a
-                  href="/resume.pdf"
+                  href="/resume.pdf?v=20260714"
                   download="Imani_Lameck_CV.pdf"
                   className="ml-1 inline-flex items-center gap-2 rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-3 py-1.5 text-cyan-100 transition hover:bg-cyan-400/15"
                 >

@@ -89,7 +89,7 @@ const AboutMeSection = () => {
               Contact Me
             </Link>
             <a
-              href="/resume.pdf"
+              href="/resume.pdf?v=20260714"
               download="Imani_Lameck_CV.pdf"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-cyan-400/30 bg-cyan-400/5 text-cyan-200 font-semibold hover:bg-cyan-400/10 hover:border-cyan-400/60 transition-all duration-300 hover:scale-[1.03]"
             >

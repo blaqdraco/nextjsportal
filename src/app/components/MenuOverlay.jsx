@@ -54,7 +54,7 @@ const MenuOverlay = ({ links, onClose }) => {
           <div className="mt-4 flex flex-col items-center gap-3">
             {/* Resume download */}
             <a
-              href="/resume.pdf"
+              href="/resume.pdf?v=20260714"
               download="Imani_Lameck_CV.pdf"
               className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-400/10 px-4 py-2 text-cyan-100 transition hover:border-cyan-300/70 hover:bg-cyan-400/20 hover:text-cyan-50"
             >
