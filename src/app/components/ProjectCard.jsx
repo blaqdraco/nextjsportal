@@ -36,14 +36,14 @@ const ProjectCard = ({
   };
 
   const imgHeight = carousel
-    ? "h-44 sm:h-48"
+    ? "h-52 sm:h-72 lg:h-[340px]"
     : featured
       ? "h-60 md:h-80"
       : "h-48 md:h-60";
 
   return (
     <div
-      className={`corner-frame group flex flex-col h-full rounded-2xl overflow-hidden border border-white/[0.07] bg-[#0d1b2a] shadow-[0_8px_32px_rgba(0,0,0,0.3)] transition-all duration-300 hover:border-cyan-400/20 hover:shadow-[0_16px_48px_rgba(34,211,238,0.1)] ${carousel ? "min-h-[480px]" : ""}`}
+      className={`corner-frame group flex flex-col h-full rounded-2xl overflow-hidden border border-white/[0.07] bg-[#0d1b2a] shadow-[0_8px_32px_rgba(0,0,0,0.3)] transition-all duration-300 hover:border-cyan-400/20 hover:shadow-[0_16px_48px_rgba(34,211,238,0.1)] ${carousel ? "min-h-[460px]" : ""}`}
       style={{ "--frame-accent": accent.frame ?? (featured ? "34 211 238" : "96 165 250") }}
     >
       <span className="corner-frame__corner corner-frame__corner--tl" aria-hidden="true" />
@@ -52,17 +52,19 @@ const ProjectCard = ({
       <span className="corner-frame__corner corner-frame__corner--br" aria-hidden="true" />
 
       {/* Image */}
-      <div
-        className={`${imgHeight} relative overflow-hidden bg-[#060f1c]`}
-        style={{
-          backgroundImage: `linear-gradient(to bottom, rgba(6,15,28,0.05), rgba(6,15,28,0.4)), url(${imgUrl})`,
-          backgroundSize: "cover",
-          backgroundPosition: imgPosition ?? "center top",
-        }}
-      >
+      <div className={`${imgHeight} relative overflow-hidden bg-[#060f1c]`}>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transform-none"
+          style={{
+            backgroundImage: `linear-gradient(to bottom, rgba(6,15,28,0.05), rgba(6,15,28,0.4)), url(${imgUrl})`,
+            backgroundSize: "cover",
+            backgroundPosition: imgPosition ?? "center top",
+          }}
+        />
         {/* Hover overlay — public links (desktop only) */}
         {hasLinks && (
-          <div className="hidden md:flex absolute inset-0 items-center justify-center gap-3 bg-[#060f1c]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-sm">
+          <div className="hidden md:flex absolute inset-0 items-end justify-center gap-3 pb-6 bg-gradient-to-t from-[#060f1c]/95 via-[#060f1c]/40 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300">
             {gitUrl && (
               <Link
                 href={gitUrl}
@@ -98,7 +100,7 @@ const ProjectCard = ({
 
         {/* Hover overlay — private projects */}
         {isPrivate && (
-          <div className="hidden md:flex absolute inset-0 flex-col items-center justify-center gap-3 bg-[#060f1c]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-sm">
+          <div className="hidden md:flex absolute inset-0 items-end justify-center gap-3 pb-6 bg-gradient-to-t from-[#060f1c]/95 via-[#060f1c]/40 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300">
             <button
               onClick={handleRequestDemo}
               className="flex items-center gap-2 rounded-full border border-fuchsia-400/30 bg-fuchsia-400/10 px-4 py-2 text-sm font-medium text-fuchsia-200 transition hover:bg-fuchsia-400/20"
@@ -119,11 +121,11 @@ const ProjectCard = ({
       </div>
 
       {/* Content */}
-      <div className={`flex flex-col flex-1 ${carousel ? "p-6 gap-3" : "p-5"}`}>
+      <div className={`flex flex-col flex-1 ${carousel ? "p-6 sm:p-8 gap-4" : "p-5"}`}>
         <div className="flex items-start justify-between gap-3">
           <h5
             className={`font-display font-bold leading-snug bg-gradient-to-r ${accent.title} bg-clip-text text-transparent ${
-              carousel ? "text-xl sm:text-2xl" : "text-base"
+              carousel ? "text-xl sm:text-3xl" : "text-base"
             }`}
           >
             {title}
@@ -137,7 +139,7 @@ const ProjectCard = ({
         </div>
         <p
           className={`font-sans text-slate-300 leading-relaxed flex-1 ${
-            carousel ? "text-[15px] sm:text-base line-clamp-6" : "text-sm text-[#8892a4]"
+            carousel ? "text-[15px] sm:text-lg line-clamp-6 sm:line-clamp-4" : "text-sm text-[#8892a4]"
           }`}
         >
           {description}

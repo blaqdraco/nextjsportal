@@ -1,8 +1,10 @@
 "use client";
 import React, { useRef, useState, useEffect, useCallback } from "react";
 import ProjectCard from "./ProjectCard";
-import { motion } from "framer-motion";
-import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
+import { motion, useInView, useReducedMotion } from "framer-motion";
+import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from "@heroicons/react/24/outline";
+
+const SLIDE_INTERVAL_MS = 5000;
 
 const projectsData = [
   {
@@ -148,6 +150,12 @@ const ProjectsSection = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
+  const [autoplay, setAutoplay] = useState(true);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const inView = useInView(scrollRef, { amount: 0.4 });
+  const reduceMotion = useReducedMotion();
+  const isPlaying = autoplay && !reduceMotion;
 
   const updateScrollState = useCallback(() => {
     const container = scrollRef.current;
@@ -213,6 +221,16 @@ const ProjectsSection = () => {
   const goNext = () =>
     scrollToIndex(Math.min(projectsData.length - 1, activeIndex + 1));
 
+  // Slideshow: waits while the visitor is reading (hover or keyboard focus) or
+  // the section is off screen. Restarts its timer whenever the slide changes.
+  useEffect(() => {
+    if (!isPlaying || hovered || focused || !inView) return;
+    const timer = setInterval(() => {
+      if (!document.hidden) scrollToIndex((activeIndex + 1) % projectsData.length);
+    }, SLIDE_INTERVAL_MS);
+    return () => clearInterval(timer);
+  }, [isPlaying, hovered, focused, inView, activeIndex]);
+
   return (
     <section id="projects" className="py-12 lg:py-20">
       {/* Header */}
@@ -238,6 +256,16 @@ const ProjectsSection = () => {
             {String(projectsData.length).padStart(2, "0")}
           </span>
           <div className="flex gap-2">
+            {!reduceMotion && (
+              <button
+                type="button"
+                onClick={() => setAutoplay((on) => !on)}
+                aria-label={autoplay ? "Pause slideshow" : "Play slideshow"}
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white transition hover:border-cyan-400/40 hover:bg-cyan-400/10"
+              >
+                {autoplay ? <PauseIcon className="h-5 w-5" /> : <PlayIcon className="h-5 w-5" />}
+              </button>
+            )}
             <button
               type="button"
               onClick={goPrev}
@@ -261,7 +289,13 @@ const ProjectsSection = () => {
       </div>
 
       {/* Carousel — breaks out of container for full-bleed slide feel */}
-      <div className="relative -mx-6 sm:-mx-12">
+      <div
+        className="relative -mx-6 sm:-mx-12"
+        onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
+        onPointerLeave={() => setHovered(false)}
+        onFocus={(e) => setFocused(e.target.matches(":focus-visible"))}
+        onBlur={() => setFocused(false)}
+      >
         <div
           className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 sm:w-24"
           style={{
@@ -279,9 +313,9 @@ const ProjectsSection = () => {
 
         <ul
           ref={scrollRef}
-          className="projects-carousel-track flex gap-5 sm:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth py-4"
+          className="projects-carousel-track flex gap-5 sm:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth py-8"
           // Half the leftover width on each side, so the first and last cards can be centred
-          style={{ paddingInline: "calc(50% - min(230px, 45vw))" }}
+          style={{ paddingInline: "calc(50% - min(360px, 44vw))" }}
         >
           {projectsData.map((project, index) => {
             const isActive = activeIndex === index;
@@ -290,12 +324,17 @@ const ProjectsSection = () => {
               <motion.li
                 key={project.id}
                 animate={{
-                  scale: isActive ? 1 : 0.9,
+                  scale: isActive ? 1 : 0.92,
                   opacity: isActive ? 1 : 0.45,
                   y: isActive ? 0 : 12,
                 }}
+                whileHover={
+                  reduceMotion
+                    ? undefined
+                    : { scale: isActive ? 1.03 : 0.95, opacity: isActive ? 1 : 0.8 }
+                }
                 transition={{ type: "spring", stiffness: 260, damping: 28 }}
-                className="snap-center shrink-0 w-[min(460px,90vw)] list-none"
+                className="snap-center shrink-0 w-[min(720px,88vw)] list-none"
               >
                 <ProjectCard
                   title={project.title}
