@@ -209,11 +209,15 @@ body {
   opacity: 1;
 }
 
-/* ── Projects horizontal carousel ─────────────────────── */
-.projects-carousel-track {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+/* ── Projects slideshow ───────────────────────────────── */
+.projects-stage {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 }
-.projects-carousel-track::-webkit-scrollbar {
-  display: none;
+.projects-progress {
+  animation: projects-progress 5s linear forwards;
+}
+@keyframes projects-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }

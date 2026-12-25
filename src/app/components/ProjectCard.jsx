@@ -3,25 +3,24 @@ import React from "react";
 import { CodeBracketIcon, EyeIcon, LockClosedIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
 
+const buttonClass =
+  "inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs sm:px-4 sm:text-sm font-medium transition";
+
+// One slide. On phones the text sits under the image; from `sm` up the image
+// fills the slide and the text expands over it on hover or keyboard focus.
 const ProjectCard = ({
   imgUrl,
+  imgPosition,
   title,
   description,
   gitUrl,
   previewUrl,
-  isCurrent = false,
-  statusLabel = "Current Project",
+  statusLabel,
   featured = false,
-  imgPosition,
-  carousel = false,
-  accent = {
-    title: "from-cyan-200 via-cyan-400 to-teal-300",
-    frame: "34 211 238",
-    label: "text-cyan-400",
-  },
+  accent,
+  isActive = false,
 }) => {
-  const hasLinks = Boolean(gitUrl || previewUrl);
-  const isPrivate = !hasLinks;
+  const isPrivate = !gitUrl && !previewUrl;
 
   const handleRequestDemo = () => {
     window.dispatchEvent(
@@ -35,159 +34,110 @@ const ProjectCard = ({
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const imgHeight = carousel
-    ? "h-52 sm:h-72 lg:h-[340px]"
-    : featured
-      ? "h-60 md:h-80"
-      : "h-48 md:h-60";
-
   return (
-    <div
-      className={`corner-frame group flex flex-col h-full rounded-2xl overflow-hidden border border-white/[0.07] bg-[#0d1b2a] shadow-[0_8px_32px_rgba(0,0,0,0.3)] transition-all duration-300 hover:border-cyan-400/20 hover:shadow-[0_16px_48px_rgba(34,211,238,0.1)] ${carousel ? "min-h-[460px]" : ""}`}
-      style={{ "--frame-accent": accent.frame ?? (featured ? "34 211 238" : "96 165 250") }}
+    <article
+      // Slides beside the active one can't be tabbed into
+      inert={isActive ? undefined : ""}
+      className={`group relative flex h-full flex-col overflow-hidden rounded-2xl sm:rounded-3xl border border-white/10 bg-[#0d1b2a] shadow-[0_16px_48px_rgba(0,0,0,0.45)] transition-[transform,border-color] duration-500 ease-out sm:block sm:h-[min(580px,70vh)] sm:min-h-[420px] ${
+        isActive
+          ? "hover:border-cyan-400/40 sm:hover:scale-[1.025] motion-reduce:transform-none"
+          : ""
+      }`}
     >
-      <span className="corner-frame__corner corner-frame__corner--tl" aria-hidden="true" />
-      <span className="corner-frame__corner corner-frame__corner--tr" aria-hidden="true" />
-      <span className="corner-frame__corner corner-frame__corner--bl" aria-hidden="true" />
-      <span className="corner-frame__corner corner-frame__corner--br" aria-hidden="true" />
-
       {/* Image */}
-      <div className={`${imgHeight} relative overflow-hidden bg-[#060f1c]`}>
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transform-none"
-          style={{
-            backgroundImage: `linear-gradient(to bottom, rgba(6,15,28,0.05), rgba(6,15,28,0.4)), url(${imgUrl})`,
-            backgroundSize: "cover",
-            backgroundPosition: imgPosition ?? "center top",
-          }}
+      <div className="relative h-36 shrink-0 overflow-hidden bg-[#060f1c] sm:absolute sm:inset-0 sm:h-full">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={imgUrl}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105 motion-reduce:transform-none"
+          style={{ objectPosition: imgPosition ?? "center top" }}
         />
-        {/* Hover overlay — public links (desktop only) */}
-        {hasLinks && (
-          <div className="hidden md:flex absolute inset-0 items-end justify-center gap-3 pb-6 bg-gradient-to-t from-[#060f1c]/95 via-[#060f1c]/40 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300">
-            {gitUrl && (
-              <Link
-                href={gitUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium text-white transition hover:bg-white/20"
-              >
-                <CodeBracketIcon className="h-4 w-4" />
-                GitHub
-              </Link>
-            )}
-            {previewUrl && (
-              <Link
-                href={previewUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 text-sm font-medium text-cyan-200 transition hover:bg-cyan-400/20"
-              >
-                <EyeIcon className="h-4 w-4" />
-                Live Demo
-              </Link>
-            )}
-          </div>
-        )}
+      </div>
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 hidden bg-gradient-to-t from-[#050d18] from-10% via-[#050d18]/90 via-35% to-transparent to-65% sm:block"
+      />
+      {/* Darkens the picture while the full text is open */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 hidden bg-[#050d18]/70 opacity-0 transition-opacity duration-500 group-focus-within:opacity-100 group-hover:opacity-100 sm:block"
+      />
 
-        {/* Private badge — always visible */}
+      {/* Badges */}
+      <div className="absolute right-3 top-3 flex gap-2 text-xs font-mono sm:right-6 sm:top-6">
+        {featured && (
+          <span className="flex items-center gap-1.5 rounded-full border border-cyan-400/40 bg-[#0a192f]/90 px-3 py-1 text-cyan-300">
+            <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+            Featured
+          </span>
+        )}
         {isPrivate && (
-          <div className="absolute top-3 right-3 flex items-center gap-1.5 rounded-full border border-red-400/30 bg-[#0a192f]/80 backdrop-blur-sm px-3 py-1 text-xs font-mono text-red-300 pointer-events-none">
+          <span className="flex items-center gap-1.5 rounded-full border border-red-400/40 bg-[#0a192f]/90 px-3 py-1 text-red-300">
             <LockClosedIcon className="h-3 w-3" />
             Private
-          </div>
-        )}
-
-        {/* Hover overlay — private projects */}
-        {isPrivate && (
-          <div className="hidden md:flex absolute inset-0 items-end justify-center gap-3 pb-6 bg-gradient-to-t from-[#060f1c]/95 via-[#060f1c]/40 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300">
-            <button
-              onClick={handleRequestDemo}
-              className="flex items-center gap-2 rounded-full border border-fuchsia-400/30 bg-fuchsia-400/10 px-4 py-2 text-sm font-medium text-fuchsia-200 transition hover:bg-fuchsia-400/20"
-            >
-              <EyeIcon className="h-4 w-4" />
-              Request Private View
-            </button>
-          </div>
-        )}
-
-        {/* Featured ribbon */}
-        {featured && (
-          <div className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-[#0a192f]/80 backdrop-blur-sm px-3 py-1 text-xs font-mono text-cyan-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulse" />
-            Featured
-          </div>
+          </span>
         )}
       </div>
 
       {/* Content */}
-      <div className={`flex flex-col flex-1 ${carousel ? "p-6 sm:p-8 gap-4" : "p-5"}`}>
-        <div className="flex items-start justify-between gap-3">
-          <h5
-            className={`font-display font-bold leading-snug bg-gradient-to-r ${accent.title} bg-clip-text text-transparent ${
-              carousel ? "text-xl sm:text-3xl" : "text-base"
-            }`}
-          >
-            {title}
-          </h5>
-          {isCurrent && (
-            <span className="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/5 px-2.5 py-1 text-xs sm:text-sm font-mono font-medium text-emerald-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              {statusLabel}
-            </span>
-          )}
-        </div>
-        <p
-          className={`font-sans text-slate-300 leading-relaxed flex-1 ${
-            carousel ? "text-[15px] sm:text-lg line-clamp-6 sm:line-clamp-4" : "text-sm text-[#8892a4]"
-          }`}
-        >
-          {description}
-        </p>
-
-        {/* Mobile-only action buttons (always visible on small screens) */}
-        {hasLinks && (
-          <div className="flex flex-wrap items-center gap-2 mt-3 md:hidden">
-            {gitUrl && (
-              <Link
-                href={gitUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium text-white"
-              >
-                <CodeBracketIcon className="h-3.5 w-3.5" />
-                GitHub
-              </Link>
-            )}
-            {previewUrl && (
-              <Link
-                href={previewUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1.5 text-xs font-medium text-cyan-200"
-              >
-                <EyeIcon className="h-3.5 w-3.5" />
-                Live Demo
-              </Link>
-            )}
-          </div>
+      <div className="flex flex-1 flex-col gap-2 p-4 sm:absolute sm:gap-3 sm:inset-x-0 sm:bottom-0 sm:p-10">
+        {statusLabel && (
+          <span className="inline-flex items-center gap-1.5 self-start rounded-full border border-emerald-400/30 bg-[#0a192f]/80 px-3 py-1 text-xs font-mono font-medium text-emerald-300">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            {statusLabel}
+          </span>
         )}
-
-        {/* Mobile-only private button (always visible on small screens) */}
-        {isPrivate && (
-          <div className="mt-3 md:hidden">
-            <button
-              onClick={handleRequestDemo}
-              className="flex items-center gap-1.5 rounded-full border border-fuchsia-400/30 bg-fuchsia-400/10 px-3 py-1.5 text-xs font-medium text-fuchsia-200"
+        <h3
+          className={`max-w-3xl bg-gradient-to-r bg-clip-text line-clamp-3 font-display text-lg font-bold leading-tight sm:line-clamp-none text-transparent sm:text-3xl lg:text-4xl ${accent.title}`}
+        >
+          {title}
+        </h3>
+        {/* Two lines at rest, the rest on hover */}
+        <div className="max-w-3xl overflow-hidden transition-[max-height] duration-500 ease-out sm:max-h-14 sm:group-focus-within:max-h-56 sm:group-hover:max-h-56">
+          <p className="line-clamp-3 text-sm leading-6 text-slate-200 sm:line-clamp-none sm:text-lg sm:leading-7">
+            {description}
+          </p>
+        </div>
+        <div className="mt-auto flex flex-wrap gap-3 pt-1 sm:pt-3">
+          {gitUrl && (
+            <Link
+              href={gitUrl}
+              target="_blank"
+              rel="noreferrer"
+              className={`${buttonClass} border-white/20 bg-white/10 text-white hover:bg-white/20`}
             >
-              <EyeIcon className="h-3.5 w-3.5" />
+              <CodeBracketIcon className="h-4 w-4" />
+              GitHub
+            </Link>
+          )}
+          {previewUrl && (
+            <Link
+              href={previewUrl}
+              target="_blank"
+              rel="noreferrer"
+              className={`${buttonClass} border-cyan-400/40 bg-cyan-400/15 text-cyan-100 hover:bg-cyan-400/30`}
+            >
+              <EyeIcon className="h-4 w-4" />
+              Live Demo
+            </Link>
+          )}
+          {isPrivate && (
+            <button
+              type="button"
+              onClick={handleRequestDemo}
+              className={`${buttonClass} border-fuchsia-400/40 bg-fuchsia-400/15 text-fuchsia-100 hover:bg-fuchsia-400/30`}
+            >
+              <EyeIcon className="h-4 w-4" />
               Request Private View
             </button>
-          </div>
-        )}
-
+          )}
+        </div>
       </div>
-    </div>
+    </article>
   );
 };
 
