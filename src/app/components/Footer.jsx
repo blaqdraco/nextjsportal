@@ -1,7 +1,8 @@
 import React from "react";
 
 const Footer = () => {
-  const CURRENT_YEAR = new Date().getFullYear();
+  // Shows 2027 already, then follows the calendar from 2028
+  const CURRENT_YEAR = Math.max(2027, new Date().getFullYear());
   const START_YEAR = Number(process.env.NEXT_PUBLIC_COPYRIGHT_START_YEAR ?? 2020);
   const yearText = START_YEAR === CURRENT_YEAR ? `${CURRENT_YEAR}` : `${START_YEAR}–${CURRENT_YEAR}`;
 
