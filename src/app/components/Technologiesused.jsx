@@ -18,7 +18,7 @@ const INSTITUTIONS = [
     logo: "/images/ega.png",
   },
   {
-    name: "Tanzania Mentors Association",
+    name: "Tanzania Mentors Action",
     short: "TMA Global",
     logo: "/images/tma logo.png",
   },

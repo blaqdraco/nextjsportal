@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import NavLink from "./NavLink";
-import { GITHUB_URL, LINKEDIN_URL, BUY_ME_A_COFFEE_URL } from "../config/socials";
+import { GITHUB_URL, LINKEDIN_URL } from "../config/socials";
 
 const MenuOverlay = ({ links, onClose }) => {
   return (
@@ -54,8 +54,8 @@ const MenuOverlay = ({ links, onClose }) => {
           <div className="mt-4 flex flex-col items-center gap-3">
             {/* Resume download */}
             <a
-              href="/resume.pdf?v=20260714"
-              download="Imani_Lameck_CV.pdf"
+              href="/resume.pdf?v=20261225"
+              download="Imani_Lameck_Kirenga_CV.pdf"
               className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-400/10 px-4 py-2 text-cyan-100 transition hover:border-cyan-300/70 hover:bg-cyan-400/20 hover:text-cyan-50"
             >
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
@@ -63,16 +63,6 @@ const MenuOverlay = ({ links, onClose }) => {
                 <path d="M5 19a2 2 0 002 2h10a2 2 0 002-2v-3a1 1 0 112 0v3a4 4 0 01-4 4H7a4 4 0 01-4-4v-3a1 1 0 112 0v3z" />
               </svg>
               <span className="text-sm font-medium">Resume</span>
-            </a>
-
-            <a
-              href={BUY_ME_A_COFFEE_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-2 text-amber-200 transition hover:border-amber-300/60 hover:bg-amber-400/20 hover:text-amber-100"
-            >
-              <span className="inline-block h-2 w-2 rounded-full bg-amber-300 shadow-[0_0_10px_rgba(251,191,36,0.8)]" />
-              <span className="text-sm font-medium">Buy me a coffee</span>
             </a>
           </div>
 

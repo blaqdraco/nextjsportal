@@ -95,7 +95,7 @@ const EmailSection = () => {
               </svg>
             </span>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Messages are handled securely. Your data is never stored or shared.
+              Your message is sent to my email and used only to reply to you. This site records basic visit data, such as IP address and approximate location, to understand its traffic.
             </p>
           </div>
         </div>

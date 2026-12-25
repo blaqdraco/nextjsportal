@@ -76,7 +76,7 @@ export const EXPERIENCES = [
 
 export const EDUCATION = [
   {
-    title: "Masters of Science in Cyber and Digital Forensics",
+    title: "Master of Science in Cybersecurity and Digital Forensics",
     org: "The University of Dodoma (UDOM)",
     location: "Dodoma, Tanzania",
     start: "Dec 2025",

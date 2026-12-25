@@ -22,12 +22,12 @@ const syne = Syne({
 })
 
 export const metadata = {
-  metadataBase: new URL('https://nextjs-portfolio.example.com'),
+  metadataBase: new URL('https://imanikirenga.online'),
   title: {
-    default: 'Imani Kirenga | Software Developer',
+    default: 'Imani Kirenga | Software Engineer',
     template: '%s | Imani Kirenga',
   },
-  description: 'Software Developer & Digital Solutions Expert based in Tanzania.',
+  description: 'Software engineer in Tanzania building web applications, APIs and management information systems. MSc student in Cybersecurity and Digital Forensics.',
   icons: {
     icon: '/images/favicon.png',
     shortcut: '/images/favicon.png',
@@ -37,16 +37,16 @@ export const metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: 'Imani Kirenga | Software Developer',
-    description: 'Software Developer & Digital Solutions Expert based in Tanzania.',
-    url: 'https://nextjs-portfolio.example.com/',
+    title: 'Imani Kirenga | Software Engineer',
+    description: 'Software engineer in Tanzania building web applications, APIs and management information systems. MSc student in Cybersecurity and Digital Forensics.',
+    url: 'https://imanikirenga.online/',
     siteName: 'Imani Kirenga',
     images: [
       {
-        url: 'https://nextjs-portfolio.example.com/og-image.jpg',
+        url: 'https://imanikirenga.online/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Portfolio preview',
+        alt: 'Imani Lameck Kirenga, Software Engineer',
       },
     ],
     locale: 'en_US',
@@ -54,9 +54,9 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Imani Kirenga | Software Developer',
-    description: 'Software Developer & Digital Solutions Expert based in Tanzania.',
-    images: ['https://nextjs-portfolio.example.com/og-image.jpg'],
+    title: 'Imani Kirenga | Software Engineer',
+    description: 'Software engineer in Tanzania building web applications, APIs and management information systems. MSc student in Cybersecurity and Digital Forensics.',
+    images: ['https://imanikirenga.online/og-image.png'],
   },
   robots: {
     index: true,

@@ -279,7 +279,9 @@ const ProjectsSection = () => {
 
         <ul
           ref={scrollRef}
-          className="projects-carousel-track flex gap-5 sm:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth py-4 px-6 sm:px-12"
+          className="projects-carousel-track flex gap-5 sm:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth py-4"
+          // Half the leftover width on each side, so the first and last cards can be centred
+          style={{ paddingInline: "calc(50% - min(230px, 45vw))" }}
         >
           {projectsData.map((project, index) => {
             const isActive = activeIndex === index;

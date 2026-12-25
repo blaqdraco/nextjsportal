@@ -10,8 +10,8 @@ const AboutMeSection = () => {
     { text: "Hello, I'm Imani Lameck Kirenga", color: "text-cyan-400" },
     { text: "Software Engineer", color: "text-cyan-300" },
     { text: "Mobile Developer", color: "text-fuchsia-400" },
-    { text: "Data Scientist and Engineer", color: "text-yellow-400" },
-    { text: "Cyber Security Expert", color: "text-emerald-400" },
+    { text: "Backend and API Developer", color: "text-yellow-400" },
+    { text: "Cybersecurity MSc Student", color: "text-emerald-400" },
   ];
 
   const [currentIdx, setCurrentIdx] = React.useState(0);
@@ -75,10 +75,9 @@ const AboutMeSection = () => {
           </h2>
 
           <p className="text-[#8892a4] text-base sm:text-lg mb-4 lg:text-xl max-w-2xl leading-relaxed">
-            I&apos;m Imani Lameck Kirenga &mdash; a software engineer &amp; cyber security
-            expert from Tanzania. I specialise in building secure, intuitive web and mobile
-            applications using React, Next.js, Django, and .NET, applying secure-by-design
-            principles at every layer.
+            I&apos;m Imani Lameck Kirenga, a software engineer in Tanzania and an MSc student
+            in Cybersecurity and Digital Forensics. I build web applications, APIs and
+            management information systems for government institutions and NGOs.
           </p>
 
           <div className="flex flex-wrap gap-3 justify-center sm:justify-start mt-6">
@@ -89,8 +88,8 @@ const AboutMeSection = () => {
               Contact Me
             </Link>
             <a
-              href="/resume.pdf?v=20260714"
-              download="Imani_Lameck_CV.pdf"
+              href="/resume.pdf?v=20261225"
+              download="Imani_Lameck_Kirenga_CV.pdf"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-cyan-400/30 bg-cyan-400/5 text-cyan-200 font-semibold hover:bg-cyan-400/10 hover:border-cyan-400/60 transition-all duration-300 hover:scale-[1.03]"
             >
               Download CV

@@ -126,13 +126,12 @@ function AboutSection() {
           <p className="text-xs uppercase tracking-[0.3em] text-cyan-400/70 font-mono mb-3">Who I am</p>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-5 tracking-tight">About Me</h2>
           <p className="text-[#8892a4] text-base lg:text-lg leading-relaxed">
-            I am a full stack web developer and cyber security expert with a
-            passion for creating secure, interactive, and responsive web
-            applications. I have experience working with JavaScript, React,
-            Redux, Node.js, Express, PostgreSQL, Sequelize, HTML, CSS, and Git,
-            and I apply OWASP-aligned practices to keep every build resilient.
-            I am a quick learner who is always looking to expand my knowledge
-            and skill set, and I love collaborating to ship reliable products.
+            I build and maintain software for government institutions and NGOs,
+            mainly with Python and Django. My work covers REST APIs, relational
+            databases, web interfaces in React and Angular, and the Linux servers
+            that applications run on. I am studying for an MSc in Cybersecurity
+            and Digital Forensics at the University of Dodoma, where my research
+            looks at how government systems can verify that their backups work.
           </p>
           {/* 3D badge icons grid */}
           <div className="mt-8 grid grid-cols-5 sm:grid-cols-6 gap-4">
