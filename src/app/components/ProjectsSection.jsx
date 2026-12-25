@@ -9,6 +9,18 @@ const MOUSE_IDLE_MS = 6000;
 
 const projectsData = [
   {
+    id: 9,
+    title: "Mining for a Brighter Tomorrow (MBT)",
+    description:
+      "Programme website for the Tanzania Ministry of Minerals, with news, opportunities, guidelines and registered mining groups. It includes Jukwaa la Madini, a community forum in Kiswahili and English, built with React, TypeScript and Django REST Framework.",
+    image: "/images/projects/slide-mbt.webp",
+    gitUrl: null,
+    previewUrl: "https://mbt.madini.go.tz/",
+    isCurrent: true,
+    statusLabel: "Live",
+    featured: true,
+  },
+  {
     id: 0,
     title: "TMA Global Recruitment System",
     description:
